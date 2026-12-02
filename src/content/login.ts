@@ -1,3 +1,11 @@
+import { pickCopy } from "../lib/copy.ts";
+import { currentLocale } from "../lib/locale.ts";
+import en from "./locales/en/login.json" with { type: "json" };
+import es from "./locales/es/login.json" with { type: "json" };
+
+/** The words on this screen, in whichever language it is being read. */
+const copy = pickCopy(en, { es }, currentLocale());
+
 /**
  * The words on the sign in page.
  *
@@ -24,120 +32,23 @@
  *   2026, backend #135) is not stranded
  */
 
-export const loginCopy = {
-  title: "Sign in",
-  heading: "Sign in",
-  emailLabel: "Your email",
-  passwordLabel: "Your password",
-  submitLabel: "Sign in",
-  busyLabel: "Signing in…",
-  /**
-   * One refusal for three causes, and no wording that separates them. The
-   * second sentence is the whole exit for somebody whose account was made by an
-   * order settling — including the customer of #49's second item, whose claim
-   * link has been spent or overwritten.
-   */
-  refused:
-    "Those details do not sign you in. If you bought a reading and have not chosen a password yet, ask for a link below and choose one now.",
-  /** `{wait}` is replaced with the wait the API sent, when it sent one. */
-  rateLimited: "That is a few too many tries. Try again in {wait}.",
-  rateLimitedBriefly: "That is a few too many tries. Wait a moment and try once more.",
-  unknownFailure: "Something went wrong at our end. Try again in a moment.",
-  forgotPrompt: "Forgotten your password?",
+/*
+  Two groups beyond the page's own sentences, both in `locales/` with the rest:
 
-  forgot: {
-    heading: "Ask for a link",
-    intro:
-      "Type the address you bought with. If we have an account for it, a link to choose a password is on its way. It lasts an hour and works once.",
-    emailLabel: "Your email",
-    submitLabel: "Send me a link",
-    busyLabel: "Asking…",
-    /**
-     * Shown on every success, and success is every answer. Never "sent": the
-     * endpoint answers the same way for an address we have never seen.
-     */
-    sent: "If we have an account for that address, a link is on its way. Look for it in the next few minutes.",
-    /**
-     * The only refusal this panel can draw.
-     *
-     * `POST /api/v1/forgot-password` validates `email` as `required|string|email`
-     * and **deliberately carries no `exists` rule** — the backend's own comment
-     * says an `exists` would "turn a validation error into the answer to 'does
-     * this person have an account'". So the only 422 it can answer is an address
-     * that is malformed or missing, and naming that leaks nothing about who has
-     * an account. It is also the only thing the person can act on.
-     */
-    invalidAddress: "That does not look like an email address. Check it and try again.",
-    rateLimited: "That is a few too many asks. Try again in {wait}.",
-    rateLimitedBriefly: "That is a few too many asks. Wait a moment and try once more.",
-    unknownFailure: "Something went wrong at our end. No link has been sent. Try again in a moment.",
-    backPrompt: "Back to sign in",
-  },
-
-  /**
-   * The masthead's dropdown, which is where most people sign in now.
-   *
-   * It shares every sentence above that it can — the fields, the refusals, the
-   * forgot-password panel are the same words in a smaller box, because they are
-   * the same errand. What is here is only what the page has no need of: a name
-   * for the trigger, and the signed-in state the page never draws.
-   */
-  menu: {
-    /**
-     * The trigger's accessible name while nobody is signed in, and the panel's
-     * while it is holding the sign in form.
-     */
-    triggerLabel: "Sign in",
-    /**
-     * The first half of the trigger's name once somebody is signed in, and the
-     * panel's name in that state: "Account: jane@example.com".
-     *
-     * **Without it a screen reader hears only the customer's own name** on that
-     * button — "Jane Doe, button, collapsed" — which says who they are and
-     * nothing about what pressing it does. The signed-out link it replaced
-     * always said "Sign in", so this keeps that promise in the other state.
-     */
-    accountOf: "Account:",
-    /** Followed by whatever `customerLabel` answers for them. */
-    signedInAs: "Signed in as",
-    /**
-     * The drawer's sign in button, which replaced the form that used to sit
-     * there.
-     *
-     * **In the client's capitals, because it stands beside GET MY READING** in
-     * the same row and the two read as a pair. The icon beside it is
-     * `headerActions.account.icon`, the mark the desktop row already uses for
-     * this, so the two surfaces name the same thing the same way.
-     *
-     * It is a link to `/login/` rather than a form: see the note on
-     * `AccountDrawerSection`, where the form used to be.
-     */
-    drawerAction: "SIGN IN",
-  },
-
-  /**
-   * The sign out button, which signs out on one press.
-   *
-   * The key keeps its old name from when the button asked for a second press
-   * to confirm; renaming it would only churn the locale files. See
-   * `SignOutButton` for why it no longer asks.
-   *
-   * **No warning language, deliberately.** Signing out of this site costs
-   * nothing: no unsaved work, no member area to be thrown out of, and the way
-   * back in is the same two fields it always was. Copy that said "are you
-   * sure?" would dress a harmless action up as a dangerous one.
-   */
-  signOutConfirm: {
-    /**
-     * The button at rest, and the only words it ever shows. While it works a
-     * spinner is laid over them, which keeps the button one width; the string
-     * below is what a screen reader hears in the meantime.
-     */
-    idle: "Sign out",
-    /** Announced while the sign out is in flight; the button shows a spinner. */
-    busyLabel: "Signing out…",
-  },
-} as const;
+  - `menu` is the masthead's dropdown, which is where most people sign in now.
+    It shares every sentence above that it can — the fields, the refusals, the
+    forgot-password panel — and adds only a name for the trigger and the
+    signed-in state the page never draws. `accountOf` exists so a screen reader
+    does not hear only the customer's own name on that button ("Jane Doe,
+    button, collapsed"). `drawerAction` is in the client's capitals because it
+    stands beside GET MY READING in the drawer and the two read as a pair.
+  - `signOutConfirm` is the sign out button, which signs out on one press. The
+    key keeps its old name from when it asked for a second press; see
+    `SignOutButton`. `busyLabel` is what a screen reader hears in place of the
+    spinner. No warning language, deliberately: signing out costs nothing, and
+    "are you sure?" would dress a harmless action up as a dangerous one.
+*/
+export const loginCopy = copy;
 
 /**
  * The sign in page's own address, exported so the three places that send people
