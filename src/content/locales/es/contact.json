@@ -1,0 +1,44 @@
+{
+  "title": "Contacto",
+  "metaDescription": "Escribe a The World Tarot sobre una lectura, un regalo, la Sala de Proyección o cualquier otra cosa.",
+  "eyebrow": "nos encantará saber de ti.",
+  "heading": "Escríbenos",
+  "intro": "Una pregunta sobre una lectura, un regalo que no ha llegado o, simplemente, algo que quieras compartir. Escríbenos y te responderemos por correo.",
+  "form": {
+    "heading": "Envía un Mensaje",
+    "nameLabel": "Tu nombre",
+    "emailLabel": "Tu correo electrónico",
+    "subjectLabel": "Asunto",
+    "optional": "opcional",
+    "messageLabel": "Tu mensaje",
+    "count": "{count} de {max}",
+    "keepInTouch": "Quiero seguir en contacto",
+    "keepInTouchDetail": "Acepto recibir correos de The World Tarot y entiendo que puedo darme de baja en cualquier momento.",
+    "honeypotLabel": "Deja este campo vacío",
+    "submitLabel": "Enviar mensaje",
+    "sendingLabel": "Enviando…"
+  },
+  "sent": {
+    "heading": "Gracias",
+    "body": "Tu mensaje ya va de camino.",
+    "again": "Enviar otro mensaje"
+  },
+  "errors": {
+    "fields": {
+      "name": "Dinos tu nombre, por favor.",
+      "email": "No se ha aceptado esa dirección. Compruébala e inténtalo de nuevo.",
+      "subject": "Acorta el asunto, por favor.",
+      "message": "Escribe un poco más, al menos {min} caracteres.",
+      "locale": "Algo ha fallado por nuestra parte. Inténtalo de nuevo."
+    },
+    "rate-limited": "Han sido varios mensajes seguidos. Espera un minuto e inténtalo de nuevo.",
+    "unknown": "No hemos podido enviar tu mensaje ahora mismo. Tus palabras siguen aquí, así que inténtalo de nuevo en un rato o escríbenos por Instagram o Facebook."
+  },
+  "aside": {
+    "heading": "Encuéntranos",
+    "body": "Síguenos para recibir reflexiones y lecturas desde lugares sagrados de todo el mundo.",
+    "dmNote": "También puedes enviarnos un mensaje directo por Instagram o Facebook.",
+    "faqLead": "¿Buscas una respuesta rápida?",
+    "faqLink": "Lee las Preguntas Frecuentes"
+  }
+}

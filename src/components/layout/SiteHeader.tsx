@@ -184,7 +184,7 @@ export function SiteHeader() {
       floats at `z-40` in the same stacking context. At `z-20` that button sat
       on top of an open drawer.
     */
-    <header className="relative z-50">
+    <header className="site-masthead relative z-50">
       <div className="relative mx-auto flex w-full max-w-[1920px] flex-wrap items-center justify-between gap-x-gutter gap-y-4 px-gutter py-5">
         <Link href="/" aria-label={chrome.homeLink} className="shrink-0">
           <Image
@@ -261,7 +261,7 @@ export function SiteHeader() {
               "children" in item ? (
                 <NavDropdown key={item.label} group={item} />
               ) : (
-                <NavMarkLink key={item.href} href={item.href} dot={false}>
+                <NavMarkLink key={item.href} href={item.href} dot={false} className="nav-top-link">
                   {item.label}
                 </NavMarkLink>
               ),

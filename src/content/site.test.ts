@@ -50,11 +50,10 @@ test("the footer keeps all ten links, in order", () => {
       ["Readings", "/readings/"],
       ["Library", "/library/"],
       ["Learn", "/learn/"],
-      ["FAQ", "/faq"],
-      ["Contact", "/contact"],
-      ["Terms & Conditions", "/terms"],
-      ["Privacy Policy", "/privacy"],
-      ["Refund Policy", "/refunds"],
+      ["FAQ", "/faq/"],
+      ["Contact", "/contact/"],
+      ["Terms & Conditions", "/terms/"],
+      ["Privacy Policy", "/privacy/"],
     ],
   );
 });

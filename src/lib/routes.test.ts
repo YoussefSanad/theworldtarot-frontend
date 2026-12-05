@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { PRIVATE_ROUTES, PUBLIC_ROUTES, sitemapEntries } from "./routes.ts";
 import { canonicalFor } from "./seo.ts";
 
-test("the six public routes are the ones a stranger can usefully land on", () => {
+test("the eight public routes are the ones a stranger can usefully land on", () => {
   assert.deepEqual(PUBLIC_ROUTES, [
     "/",
     "/readings/",
@@ -12,6 +12,8 @@ test("the six public routes are the ones a stranger can usefully land on", () =>
     "/readings/month-ahead/",
     "/readings/in-depth/",
     "/redeem/",
+    "/faq/",
+    "/contact/",
   ]);
 });
 

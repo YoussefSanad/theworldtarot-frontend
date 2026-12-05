@@ -18,6 +18,12 @@ import { canonicalFor } from "./seo.ts";
  * browser rather than from the export — which is what put `noindex` on
  * `/presentation-probe/` before it was deleted. A search result landing on
  * "enter your gift code" is a page that works.
+ *
+ * **`/faq/` and `/contact/` are here; the two legal pages are not, yet.**
+ * Their wording is placeholder until the client supplies her own, and a page
+ * of placeholder terms in a search result reads as the site's real terms. Each
+ * carries `index: false` while `LEGAL_PAGES.<page>.draft` is true; when the
+ * client's wording lands, flip that flag and add the route here.
  */
 export const PUBLIC_ROUTES: readonly string[] = [
   "/",
@@ -26,6 +32,8 @@ export const PUBLIC_ROUTES: readonly string[] = [
   "/readings/month-ahead/",
   "/readings/in-depth/",
   "/redeem/",
+  "/faq/",
+  "/contact/",
 ];
 
 /**

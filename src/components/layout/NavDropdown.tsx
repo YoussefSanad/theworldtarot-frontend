@@ -298,10 +298,14 @@ const NavDropdownLink = forwardRef<
       onFocus={onFocus}
       onClick={onNavigate}
       onKeyDown={onKeyDown}
-      className="menu-option nav-menu-option flex w-full items-center gap-[0.6em] px-[1.1em] py-[0.42em]"
+      /*
+        **No dot since December 2026.** The current row is marked the way the
+        info pages' contents panel marks the section being read: a gold bar in
+        the row's left padding and a soft wash behind it (`.nav-menu-option`
+        in globals.css). The language and currency menus keep their dot.
+      */
+      className="menu-option nav-menu-option flex w-full items-center px-[1.1em] py-[0.42em]"
     >
-      {/* The localization rows' own mark: always in the row, only its opacity changes. */}
-      <span aria-hidden className="menu-option-dot shrink-0" />
       <NavGroupLinkLabel link={link} />
     </Link>
   );

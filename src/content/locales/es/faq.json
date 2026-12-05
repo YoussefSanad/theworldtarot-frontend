@@ -1,0 +1,121 @@
+{
+  "title": "Preguntas Frecuentes",
+  "metaDescription": "Respuestas sobre las lecturas, la Sala de Proyección, los regalos, el pago y tu cuenta en The World Tarot.",
+  "eyebrow": "antes de preguntar.",
+  "intro": "Aquí respondemos las preguntas que más nos hacen. Si la tuya no está entre ellas, nos encantará saber de ti.",
+  "contentsLabel": "En esta página",
+  "groups": {
+    "readings": {
+      "heading": "Lecturas",
+      "items": {
+        "how-readings-arrive": {
+          "question": "¿Cómo recibo mi lectura?",
+          "answer": [
+            "Cada lectura se prepara personalmente tras una interpretación cuidadosa de tus cartas, y se envía como un PDF bellamente presentado a la dirección de correo con la que pagaste.",
+            "No hace falta descargar ni instalar nada, y la lectura es tuya para siempre."
+          ]
+        },
+        "how-long-readings-take": {
+          "question": "¿Cuánto tarda en llegar una lectura?",
+          "answer": [
+            "La Lectura de 3 Cartas y la Lectura del Mes que Viene se entregan en un plazo de 24 horas. La Lectura a Fondo se entrega en un plazo de 48 horas, ya que es un trabajo más extenso y detallado.",
+            "Si tu lectura no ha llegado en ese tiempo, revisa tu carpeta de spam o de promociones antes de escribirnos."
+          ]
+        },
+        "which-reading": {
+          "question": "¿Qué lectura debería elegir?",
+          "answer": [
+            "La Lectura de 3 Cartas aporta claridad a una sola pregunta. La Lectura del Mes que Viene explora las energías y los temas de las próximas semanas. La Lectura a Fondo examina una situación desde todos sus ángulos, para los momentos que piden algo más que una respuesta rápida.",
+            "Cada página de lectura describe lo que incluye, para que puedas elegir la que mejor se adapte a tu pregunta."
+          ]
+        },
+        "what-to-ask": {
+          "question": "¿Qué tipo de pregunta puedo hacer?",
+          "answer": [
+            "Las preguntas abiertas funcionan mejor: «¿Qué necesito entender sobre…?» en lugar de «¿Va a…?». El tarot es una herramienta de reflexión y orientación. No sustituye el consejo médico, legal ni financiero."
+          ]
+        }
+      }
+    },
+    "viewing-room": {
+      "heading": "La Sala de Proyección",
+      "items": {
+        "what-is-viewing-room": {
+          "question": "¿Qué es la Sala de Proyección?",
+          "answer": [
+            "La Sala de Proyección es el hogar de The Living Tarot: películas breves y cinematográficas que dan vida a cada uno de los 22 Arcanos Mayores a través de la imagen, la narración y el sonido, con su historia, su simbolismo y su significado dentro de una lectura."
+          ]
+        },
+        "viewing-room-access": {
+          "question": "¿Cuánto dura mi acceso a la Sala de Proyección?",
+          "answer": [
+            "Tu pase es una compra única con acceso de por vida. No hay suscripción ni nada que renovar."
+          ]
+        },
+        "viewing-room-devices": {
+          "question": "¿Puedo verla en más de un dispositivo?",
+          "answer": [
+            "Sí. Inicia sesión con tu correo y tu contraseña en cualquier dispositivo y se abrirá la Sala de Proyección. Al comprar un pase te enviamos un correo de bienvenida con un enlace seguro para establecer tu contraseña."
+          ]
+        }
+      }
+    },
+    "gifts": {
+      "heading": "Regalos",
+      "items": {
+        "how-gifts-work": {
+          "question": "¿Puedo regalar una lectura?",
+          "answer": [
+            "Sí. Elige Regalar una Lectura y añade el correo de la persona que la recibe, tu nombre y un mensaje opcional. Le enviamos un código de regalo, y lo canjea cuando quiera haciendo su propia pregunta."
+          ]
+        },
+        "gift-expiry": {
+          "question": "¿Caduca un código de regalo?",
+          "answer": [
+            "No. Un código de regalo nunca caduca, así que no hay prisa. Cada código contiene una sola lectura."
+          ]
+        },
+        "redeem-gift": {
+          "question": "¿Cómo canjeo un regalo que he recibido?",
+          "answer": [
+            "Sigue el enlace de tu correo de regalo o introduce el código de ese correo en la página Canjear un Regalo. Después te pediremos la pregunta que quieres que responda tu lectura."
+          ]
+        }
+      }
+    },
+    "payment-account": {
+      "heading": "Pago y Cuenta",
+      "items": {
+        "payment-methods": {
+          "question": "¿Cómo puedo pagar?",
+          "answer": [
+            "Aceptamos las principales tarjetas, además de Apple Pay y Google Pay si tu dispositivo los admite. Los pagos los procesa Stripe de forma segura, y los datos de tu tarjeta nunca llegan a nosotros."
+          ]
+        },
+        "refunds": {
+          "question": "¿Puedo pedir un reembolso?",
+          "answer": [
+            "Como cada lectura es personal y se entrega en formato digital, todas las compras son definitivas y no ofrecemos reembolsos. Si algo ha salido mal con tu pedido, escríbenos y lo solucionaremos."
+          ]
+        },
+        "need-account": {
+          "question": "¿Necesito una cuenta para comprar una lectura?",
+          "answer": [
+            "No. Tu lectura se envía a la dirección de correo con la que pagas. Se crea una cuenta para ti automáticamente, y puedes elegir una contraseña cuando quieras desde la página de inicio de sesión."
+          ]
+        },
+        "forgot-password": {
+          "question": "He olvidado mi contraseña. ¿Qué hago?",
+          "answer": [
+            "Elige «¿Has olvidado tu contraseña?» en la página de inicio de sesión e introduce tu correo. Si tenemos una cuenta para esa dirección, te enviaremos un enlace para elegir una nueva. El enlace dura una hora y funciona una sola vez."
+          ]
+        }
+      }
+    }
+  },
+  "closing": {
+    "heading": "¿Te queda alguna duda?",
+    "body": "Envíanos un mensaje y te ayudaremos con gusto.",
+    "linkLabel": "Escríbenos"
+  }
+}

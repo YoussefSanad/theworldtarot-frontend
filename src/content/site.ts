@@ -127,7 +127,7 @@ const PRIMARY_NAV: readonly PrimaryNavSlot[] = [
     children: [majorArcanaNav, ...suits.map(({ label, href }) => ({ label, href }))],
   },
   { href: "/learn/" },
-  { href: "/faq" },
+  { href: "/faq/" },
 ];
 
 export const primaryNav: NavItem[] = PRIMARY_NAV.map(({ href, children }, index) => {
@@ -167,11 +167,10 @@ const FOOTER_HREFS = [
   "/readings/",
   "/library/",
   "/learn/",
-  "/faq",
-  "/contact",
-  "/terms",
-  "/privacy",
-  "/refunds",
+  "/faq/",
+  "/contact/",
+  "/terms/",
+  "/privacy/",
 ] as const;
 
 export const footerNav: NavLink[] = FOOTER_HREFS.map((href, index) => ({
