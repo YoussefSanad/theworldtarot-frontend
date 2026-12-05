@@ -3348,6 +3348,153 @@
   }
 
   /*
+    **The active marks match the info pages' contents panel (December 2026).**
+    That panel marks the section being read with a thin glowing gold bar that
+    grows from its middle, over a soft gold wash. The nav now says "you are
+    here" the same way:
+
+    - the drawer's point becomes that bar, standing where the point stood;
+    - the dropdown rows get the bar in their left padding plus the wash, in
+      place of their dot (the language and currency menus keep theirs);
+    - the desktop top-level links get the same bar beside the word and the same
+      rounded wash behind it.
+
+    The bar and the wash are pseudo-elements around the text rather than
+    padding on it, so marking a link moves nothing in the masthead and a
+    dropdown row keeps its text where it was.
+  */
+  .nav-mark-link > .menu-option-dot {
+    border-radius: 2px;
+    height: 1.1em;
+    transform: scaleY(0);
+    transition:
+      opacity 300ms var(--ease-veil),
+      transform 350ms var(--ease-veil);
+    width: 2px;
+  }
+
+  .nav-mark-link[aria-current="page"] > .menu-option-dot,
+  .nav-mark-link[aria-current="true"] > .menu-option-dot {
+    box-shadow: var(--glow-gold-line);
+    transform: scaleY(1);
+  }
+
+  /*
+    Desktop top-level links. The wash reaches past the word on every side (the
+    1.33em between nav items holds it) and sits under the text inside the
+    link's own stacking context; the bar stands at the wash's left edge, as it
+    does in `.legal-toc-link`.
+  */
+  .nav-top-link {
+    isolation: isolate;
+  }
+
+  .nav-top-link::after {
+    background-color: rgba(223, 200, 148, 0);
+    border-radius: 6px;
+    content: "";
+    inset: -0.3em -0.55em -0.3em -0.7em;
+    position: absolute;
+    transition: background-color 300ms var(--ease-veil);
+    z-index: -1;
+  }
+
+  .nav-top-link:hover::after {
+    background-color: rgba(223, 200, 148, 0.05);
+  }
+
+  .nav-top-link[aria-current="page"]::after,
+  .nav-top-link[aria-current="true"]::after {
+    background-color: rgba(223, 200, 148, 0.09);
+  }
+
+  .nav-top-link::before {
+    background-color: var(--color-gold);
+    border-radius: 2px;
+    bottom: 0.05em;
+    box-shadow: var(--glow-gold-line);
+    content: "";
+    left: -0.7em;
+    position: absolute;
+    top: 0.05em;
+    transform: scaleY(0);
+    transition: transform 350ms var(--ease-veil);
+    width: 2px;
+  }
+
+  .nav-top-link[aria-current="page"]::before,
+  .nav-top-link[aria-current="true"]::before {
+    transform: scaleY(1);
+  }
+
+  /*
+    Dropdown rows. The menu's own full-width hover band is turned off for nav
+    rows and replaced by a rounded wash inset from the panel's edges, so hover
+    and current read exactly as the contents panel's rows do.
+  */
+  .nav-menu-option {
+    isolation: isolate;
+    position: relative;
+  }
+
+  .nav-menu-option:hover,
+  .nav-menu-option:focus-visible,
+  .nav-menu-option[aria-current="page"],
+  .nav-menu-option[aria-current="true"] {
+    background-color: transparent;
+  }
+
+  .nav-menu-option::after {
+    background-color: rgba(223, 200, 148, 0);
+    border-radius: 6px;
+    content: "";
+    inset: 0.12em 0.4em;
+    position: absolute;
+    transition: background-color 300ms var(--ease-veil);
+    z-index: -1;
+  }
+
+  .nav-menu-option:hover::after,
+  .nav-menu-option:focus-visible::after {
+    background-color: rgba(223, 200, 148, 0.05);
+  }
+
+  .nav-menu-option[aria-current="page"]::after,
+  .nav-menu-option[aria-current="true"]::after {
+    background-color: rgba(223, 200, 148, 0.09);
+  }
+
+  .nav-menu-option::before {
+    background-color: var(--color-gold);
+    border-radius: 2px;
+    bottom: 0.55em;
+    box-shadow: var(--glow-gold-line);
+    content: "";
+    left: 0.4em;
+    position: absolute;
+    top: 0.55em;
+    transform: scaleY(0);
+    transition: transform 350ms var(--ease-veil);
+    width: 2px;
+  }
+
+  .nav-menu-option[aria-current="page"]::before,
+  .nav-menu-option[aria-current="true"]::before {
+    transform: scaleY(1);
+  }
+
+  /*
+    **A navy masthead for pages whose sky starts at the top.** The header has
+    no background of its own; every other page's atmosphere paints flat ink
+    behind it. The info pages (FAQ, Contact, Privacy, Terms) reuse the account
+    pages' night sky, which runs up behind the masthead, so they carry
+    `data-masthead="ink"` and the header paints the ink itself.
+  */
+  body:has([data-masthead="ink"]) .site-masthead {
+    background-color: var(--color-ink);
+  }
+
+  /*
     The same choice laid out flat, which is what the mobile drawer uses: every
     option on screen at once and one tap to switch, rather than a second layer
     opening inside a panel that is already one.
@@ -5272,5 +5419,313 @@
   .btn-gold:hover:not(:disabled),
   .btn-gold:focus-visible:not(:disabled) {
     transform: none;
+  }
+}
+
+/*
+  Info pages: FAQ, Contact and the three legal pages (December 2026).
+
+  There is no client design for any of them, so everything here is assembled
+  from what the site already says elsewhere rather than invented: the panel is
+  the account pages' (`FormPanel`), itself the Viewing Room paywall's — a gold
+  hairline at 60%, the deep blue at 88% so the sky shows through, an 18px
+  radius and a soft drop. The FAQ's mark is drawn as an SVG star rather than
+  cropped from a frame export, because the frame ornaments are 20px bitmaps
+  and this one has to turn and light up.
+*/
+@layer components {
+  .info-panel {
+    backdrop-filter: blur(4px);
+    background-color: rgb(10 26 45 / 0.88);
+    border: 1px solid rgb(212 176 106 / 0.6);
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+
+  /*
+    The line over each page's title, in the Readings page's tagline style
+    ("step into the parlor."): Cinzel in gold at nav size, written in lowercase
+    so Cinzel draws it as even small capitals. Mirrors `ReadingsIntro`'s
+    `font-serif text-nav text-gold`.
+  */
+  .info-eyebrow {
+    color: var(--color-gold);
+    font-family: var(--font-serif);
+    font-size: var(--text-nav);
+    line-height: var(--text-nav--line-height);
+  }
+
+  /* Long-form reading copy. The card reference body size: 18px floor, 24px at 1920. */
+  .info-prose {
+    color: var(--color-mist);
+    font-family: var(--font-sans);
+    font-size: var(--text-card-body);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .info-prose > * + * {
+    margin-top: 0.9em;
+  }
+
+  /* A group heading bracketed by the rule ornament, the Traditional Tarot Readings treatment. */
+  .info-rule-heading {
+    align-items: center;
+    display: flex;
+    gap: 0.75em;
+    justify-content: center;
+  }
+
+  .info-rule-heading::before,
+  .info-rule-heading::after {
+    background: linear-gradient(90deg, transparent, rgb(223 200 148 / 0.7));
+    content: "";
+    flex: 1 1 0;
+    height: 1px;
+    max-width: 7rem;
+  }
+
+  .info-rule-heading::after {
+    background: linear-gradient(270deg, transparent, rgb(223 200 148 / 0.7));
+  }
+
+  /* ---- FAQ accordion ---- */
+
+  .faq-item + .faq-item {
+    border-top: 1px solid rgb(223 200 148 / 0.22);
+  }
+
+  .faq-trigger {
+    align-items: center;
+    color: var(--color-champagne);
+    cursor: pointer;
+    display: grid;
+    gap: clamp(0.75rem, 1.2vw, 1.25rem);
+    grid-template-columns: auto 1fr auto;
+    padding-block: clamp(1.1rem, 1.6vw, 1.6rem);
+    text-align: left;
+    transition: color 300ms var(--ease-veil);
+    width: 100%;
+  }
+
+  .faq-trigger:hover,
+  .faq-item[data-open="true"] .faq-trigger {
+    color: var(--color-gold);
+  }
+
+  .faq-question {
+    font-family: var(--font-serif);
+    font-size: var(--text-card-label);
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+  }
+
+  /*
+    The star. Closed it is an outline at rest; open it fills with gold, turns
+    an eighth and takes the site's gold glow. Opacity and transform only, so
+    the row never reflows while it moves.
+  */
+  .faq-star {
+    color: var(--color-gold);
+    filter: drop-shadow(0 0 0 transparent);
+    height: 1.35em;
+    opacity: 0.6;
+    transition:
+      transform 500ms var(--ease-veil),
+      opacity 300ms var(--ease-veil),
+      filter 500ms var(--ease-veil);
+    width: 1.35em;
+  }
+
+  .faq-star .faq-star-fill {
+    opacity: 0;
+    transition: opacity 400ms var(--ease-veil);
+  }
+
+  .faq-trigger:hover .faq-star {
+    opacity: 0.9;
+  }
+
+  .faq-item[data-open="true"] .faq-star {
+    filter: drop-shadow(var(--glow-gold-line));
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+
+  .faq-item[data-open="true"] .faq-star .faq-star-fill {
+    opacity: 1;
+  }
+
+  /* The plus that becomes a minus: the vertical stroke folds away. */
+  .faq-toggle {
+    height: 0.9em;
+    opacity: 0.7;
+    position: relative;
+    width: 0.9em;
+  }
+
+  .faq-toggle::before,
+  .faq-toggle::after {
+    background-color: currentColor;
+    content: "";
+    inset: 50% 0 auto;
+    position: absolute;
+    height: 1px;
+    transition: transform 400ms var(--ease-veil);
+  }
+
+  .faq-toggle::after {
+    transform: rotate(90deg);
+  }
+
+  .faq-item[data-open="true"] .faq-toggle::after {
+    transform: rotate(0deg);
+  }
+
+  /*
+    Height animates through the grid track rather than `height: auto`, which
+    cannot be transitioned: 0fr to 1fr resolves to the content's own height in
+    every browser that supports grid. The inner box clips while the track grows.
+  */
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 420ms var(--ease-veil),
+      opacity 320ms var(--ease-veil);
+  }
+
+  .faq-item[data-open="true"] .faq-answer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-answer-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ---- Legal pages ---- */
+
+  /*
+    The contents column's panel: the `.info-panel` materials turned down a
+    step (thinner gold, more sky through the blue, a lighter drop, a smaller
+    radius), so it sits beside the content panel without competing with it.
+    Capped to the window on desktop, scrolling inside itself if a long page's
+    list outgrows a short screen.
+  */
+  .toc-panel {
+    backdrop-filter: blur(4px);
+    background-color: rgb(10 26 45 / 0.72);
+    border: 1px solid rgb(212 176 106 / 0.45);
+    border-radius: 14px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    padding: clamp(1.1rem, 1.4vw, 1.5rem) clamp(0.75rem, 1vw, 1.1rem);
+  }
+
+  @media (width >= 64rem) {
+    .toc-panel {
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+
+  .toc-star {
+    color: var(--color-gold);
+    flex-shrink: 0;
+    height: 1.1em;
+    width: 1.1em;
+  }
+
+  .legal-toc-link {
+    border-radius: 6px;
+    color: var(--color-ash);
+    display: grid;
+    gap: 0.6em;
+    grid-template-columns: 2.2em 1fr;
+    padding: 0.45em 0.6em 0.45em 0.75em;
+    position: relative;
+    transition:
+      color 300ms var(--ease-veil),
+      background-color 300ms var(--ease-veil);
+  }
+
+  /* The bar that marks where the reader is: grows from the middle, takes the gold line glow. */
+  .legal-toc-link::before {
+    background-color: var(--color-gold);
+    border-radius: 2px;
+    bottom: 0.5em;
+    box-shadow: var(--glow-gold-line);
+    content: "";
+    left: 0;
+    position: absolute;
+    top: 0.5em;
+    transform: scaleY(0);
+    transition: transform 350ms var(--ease-veil);
+    width: 2px;
+  }
+
+  .legal-toc-link:hover {
+    background-color: rgb(223 200 148 / 0.05);
+    color: var(--color-gold);
+  }
+
+  .legal-toc-link[aria-current="true"] {
+    background-color: rgb(223 200 148 / 0.09);
+    color: var(--color-gold);
+  }
+
+  .legal-toc-link[aria-current="true"]::before {
+    transform: scaleY(1);
+  }
+
+  .legal-numeral {
+    color: var(--color-gold-soft);
+    font-family: var(--font-serif);
+    letter-spacing: 0.06em;
+  }
+
+  /* ---- Contact form ---- */
+
+  .contact-textarea {
+    min-height: 11em;
+    resize: vertical;
+  }
+
+  .contact-check {
+    appearance: none;
+    background-color: transparent;
+    border: 1px solid var(--color-ash);
+    flex-shrink: 0;
+    height: 1.125em;
+    margin-top: 0.15em;
+    transition:
+      background-color 200ms var(--ease-veil),
+      border-color 200ms var(--ease-veil);
+    width: 1.125em;
+  }
+
+  .contact-check:checked {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-star,
+  .faq-star .faq-star-fill,
+  .faq-toggle::before,
+  .faq-toggle::after,
+  .faq-answer,
+  .legal-toc-link,
+  .legal-toc-link::before,
+  .nav-mark-link > .menu-option-dot,
+  .nav-top-link::before,
+  .nav-top-link::after,
+  .nav-menu-option::before,
+  .nav-menu-option::after {
+    transition: none;
   }
 }

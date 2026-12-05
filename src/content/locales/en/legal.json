@@ -1,0 +1,120 @@
+{
+  "contentsLabel": "On this page",
+  "questionsLead": "Questions about this policy?",
+  "questionsLink": "Contact us",
+  "pages": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "metaDescription": "How The World Tarot collects, uses and protects your personal information.",
+      "intro": [
+        "Your privacy matters to us. This policy explains what information we collect when you visit The World Tarot, why we collect it, and the choices you have."
+      ],
+      "sections": {
+        "information-we-collect": {
+          "heading": "Information we collect",
+          "body": [
+            "When you buy a reading or a Viewing Room pass, we collect your email address, your name if you provide it, and the question you would like your reading to answer.",
+            "When you send us a message, we collect your name, your email address and what you write. When you join our mailing list, we collect your email address and, if you give it, your first name.",
+            "We do not collect or store your card details. Payments are handled entirely by our payment provider."
+          ]
+        },
+        "how-we-use-it": {
+          "heading": "How we use your information",
+          "body": [
+            "We use your information to prepare and deliver your reading, to give you access to the Viewing Room, to reply to your messages, and to send you emails about your order.",
+            "If you have joined our mailing list, we send occasional reflections and news. You can unsubscribe at any time using the link in every email."
+          ]
+        },
+        "services-we-use": {
+          "heading": "Services we use",
+          "body": [
+            "Payments are processed by Stripe. Our mailing list is managed with Mailchimp. These providers process your information on our behalf and under their own privacy commitments."
+          ]
+        },
+        "cookies-and-storage": {
+          "heading": "Cookies and local storage",
+          "body": [
+            "We use a small number of cookies to keep you signed in and to keep checkout secure. Your browser also remembers preferences such as your chosen language and currency.",
+            "We do not use these to track you across other websites."
+          ]
+        },
+        "how-long-we-keep-it": {
+          "heading": "How long we keep it",
+          "body": [
+            "We keep order information for as long as we need it to provide your readings and Viewing Room access and to meet our legal obligations, and messages for as long as we need them to help you."
+          ]
+        },
+        "your-rights": {
+          "heading": "Your rights",
+          "body": [
+            "Depending on where you live, you may have the right to access, correct or delete the personal information we hold about you, or to object to how we use it. To make a request, please contact us."
+          ]
+        },
+        "changes": {
+          "heading": "Changes to this policy",
+          "body": [
+            "We may update this policy from time to time. The date at the top of the page shows when it last changed."
+          ]
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "metaDescription": "The terms that apply when you use The World Tarot and buy a reading or Viewing Room pass.",
+      "intro": [
+        "These terms apply whenever you use The World Tarot, buy a reading or a Viewing Room pass, or give a reading as a gift. Please read them carefully. By using the site, you agree to them."
+      ],
+      "sections": {
+        "about-our-readings": {
+          "heading": "About our readings",
+          "body": [
+            "Tarot readings are offered for reflection, insight and entertainment. They are not a substitute for professional medical, psychological, legal or financial advice, and decisions you make after a reading are your own."
+          ]
+        },
+        "orders-and-delivery": {
+          "heading": "Orders and delivery",
+          "body": [
+            "Readings are prepared personally and delivered as a PDF to the email address used at checkout, within the time stated on each reading's page. Please make sure the address you give is correct.",
+            "If your reading has not arrived in that time, please check your spam folder and then contact us."
+          ]
+        },
+        "prices-and-payment": {
+          "heading": "Prices and payment",
+          "body": [
+            "Prices are shown at checkout in the currency you choose. Payment is taken in full when you place your order and is processed securely by Stripe."
+          ]
+        },
+        "viewing-room-pass": {
+          "heading": "The Viewing Room pass",
+          "body": [
+            "A Viewing Room pass gives you personal, lifetime access to The Living Tarot for as long as the Viewing Room is offered. It is for your own use and may not be shared, resold or redistributed."
+          ]
+        },
+        "gifts": {
+          "heading": "Gifts",
+          "body": [
+            "A gift code holds a single reading and does not expire. Gift codes cannot be exchanged for cash. Please keep your code safe, as a code that has been redeemed cannot be used again."
+          ]
+        },
+        "refunds": {
+          "heading": "Refunds",
+          "body": [
+            "Because readings are personal and delivered digitally, all purchases are final."
+          ]
+        },
+        "intellectual-property": {
+          "heading": "Artwork and content",
+          "body": [
+            "All artwork, films, text and other content on this site belong to The World Tarot or its licensors. You may not copy, reproduce or distribute them without our written permission. Your reading is yours to keep for personal use."
+          ]
+        },
+        "changes": {
+          "heading": "Changes to these terms",
+          "body": [
+            "We may update these terms from time to time. The version that applies to an order is the one shown on the site when you placed it."
+          ]
+        }
+      }
+    }
+  }
+}

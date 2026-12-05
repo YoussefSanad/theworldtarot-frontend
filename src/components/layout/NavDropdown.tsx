@@ -298,20 +298,25 @@ const NavDropdownLink = forwardRef<
       onFocus={onFocus}
       onClick={onNavigate}
       onKeyDown={onKeyDown}
-      className="menu-option nav-menu-option flex w-full items-center gap-[0.6em] px-[1.1em] py-[0.42em]"
+      /*
+        **No dot since December 2026.** The current row is marked the way the
+        info pages' contents panel marks the section being read: a gold bar in
+        the row's left padding and a soft wash behind it (`.nav-menu-option`
+        in globals.css). The language and currency menus keep their dot.
+      */
+      className="menu-option nav-menu-option flex w-full items-center px-[1.1em] py-[0.42em]"
     >
-      {/* The localization rows' own mark: always in the row, only its opacity changes. */}
-      <span aria-hidden className="menu-option-dot shrink-0" />
       <NavGroupLinkLabel link={link} />
     </Link>
   );
 });
 
 /**
- * The text inside one `NavGroupLink` — live off `/products` when the row names
- * a `productKey`, the bundled label otherwise. Its own component so the drawer
- * in `SiteHeader.tsx` can put the same answer inside its own flat row, rather
- * than the desktop panel and the mobile drawer asking twice.
+ * The text inside one `NavGroupLink` — live off `/products` when the row names a
+ * `productKey` and the backend is answering in the language being read, the
+ * bundled label otherwise. Its own component so the drawer in `SiteHeader.tsx`
+ * can put the same answer inside its own flat row, rather than the desktop
+ * panel and the mobile drawer asking twice.
  */
 export function NavGroupLinkLabel({ link }: { link: NavGroupLink }) {
   return useReadingName(link.productKey ?? "", link.label);

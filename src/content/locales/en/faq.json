@@ -1,0 +1,121 @@
+{
+  "title": "Frequently Asked Questions",
+  "metaDescription": "Answers about readings, the Viewing Room, gifts, payment and your account at The World Tarot.",
+  "eyebrow": "before you ask.",
+  "intro": "The questions we are asked most often, answered here. If yours is not among them, we would love to hear from you.",
+  "contentsLabel": "On this page",
+  "groups": {
+    "readings": {
+      "heading": "Readings",
+      "items": {
+        "how-readings-arrive": {
+          "question": "How do I receive my reading?",
+          "answer": [
+            "Every reading is prepared personally after careful interpretation of your cards, then sent to the email address you paid with as a beautifully presented PDF.",
+            "Nothing needs to be downloaded or installed, and the reading is yours to keep."
+          ]
+        },
+        "how-long-readings-take": {
+          "question": "How long does a reading take to arrive?",
+          "answer": [
+            "A 3 Card Reading and a Month Ahead Reading are delivered within 24 hours. An In-Depth Reading is delivered within 48 hours, as it is a longer and more detailed piece of work.",
+            "If your reading has not arrived in that time, please check your spam or promotions folder before getting in touch."
+          ]
+        },
+        "which-reading": {
+          "question": "Which reading should I choose?",
+          "answer": [
+            "A 3 Card Reading brings clarity to a single question. A Month Ahead Reading looks at the energies and themes of the weeks to come. An In-Depth Reading explores a situation from every side, for the moments that call for more than a quick answer.",
+            "Each reading page describes what is included, so you can choose the one that suits your question."
+          ]
+        },
+        "what-to-ask": {
+          "question": "What kind of question can I ask?",
+          "answer": [
+            "Open questions work best: \"What do I need to understand about…\" rather than \"Will…\". Tarot is a tool for reflection and guidance. It does not replace medical, legal or financial advice."
+          ]
+        }
+      }
+    },
+    "viewing-room": {
+      "heading": "The Viewing Room",
+      "items": {
+        "what-is-viewing-room": {
+          "question": "What is the Viewing Room?",
+          "answer": [
+            "The Viewing Room is home to The Living Tarot: short, cinematic films that bring each of the 22 Major Arcana to life through imagery, narration and sound, with its story, symbolism and meaning within a reading."
+          ]
+        },
+        "viewing-room-access": {
+          "question": "How long does my Viewing Room access last?",
+          "answer": [
+            "Your pass is a single purchase with lifetime access. There is no subscription and nothing to renew."
+          ]
+        },
+        "viewing-room-devices": {
+          "question": "Can I watch on more than one device?",
+          "answer": [
+            "Yes. Sign in with your email and password on any device and the Viewing Room opens. After buying a pass we send you a welcome email with a secure link to set your password."
+          ]
+        }
+      }
+    },
+    "gifts": {
+      "heading": "Gifts",
+      "items": {
+        "how-gifts-work": {
+          "question": "Can I give a reading as a gift?",
+          "answer": [
+            "Yes. Choose Gift a Reading, add the recipient's email address, your name and an optional message. We send them a gift code, and they redeem it whenever they are ready by asking their own question."
+          ]
+        },
+        "gift-expiry": {
+          "question": "Does a gift code expire?",
+          "answer": [
+            "No. A gift code never expires, so there is no rush. Each code holds a single reading."
+          ]
+        },
+        "redeem-gift": {
+          "question": "How do I redeem a gift I received?",
+          "answer": [
+            "Follow the link in your gift email, or enter the code from that email on the Redeem a Gift page. You will then be asked for the question you would like your reading to answer."
+          ]
+        }
+      }
+    },
+    "payment-account": {
+      "heading": "Payment & Account",
+      "items": {
+        "payment-methods": {
+          "question": "How can I pay?",
+          "answer": [
+            "We accept all major cards, as well as Apple Pay and Google Pay where your device supports them. Payments are processed securely by Stripe, and your card details never reach us."
+          ]
+        },
+        "refunds": {
+          "question": "Can I get a refund?",
+          "answer": [
+            "Because every reading is personal and delivered digitally, all purchases are final and we do not offer refunds. If something has gone wrong with your order, please contact us and we will make it right."
+          ]
+        },
+        "need-account": {
+          "question": "Do I need an account to buy a reading?",
+          "answer": [
+            "No. Your reading is sent to the email address you pay with. An account is made for you automatically, and you can choose a password at any time from the sign in page."
+          ]
+        },
+        "forgot-password": {
+          "question": "I have forgotten my password. What should I do?",
+          "answer": [
+            "Choose \"Forgotten your password?\" on the sign in page and enter your email. If we have an account for that address, we will send a link to choose a new one. The link lasts an hour and works once."
+          ]
+        }
+      }
+    }
+  },
+  "closing": {
+    "heading": "Still wondering?",
+    "body": "Send us a message and we will be glad to help.",
+    "linkLabel": "Contact us"
+  }
+}

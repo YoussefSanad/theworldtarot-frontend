@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Cinzel } from "next/font/google";
 import localFont from "next/font/local";
 
-import { siteName } from "@/content/site";
+import { buildMetadata, siteUrl } from "@/lib/seo";
+import { currentLocale } from "@/lib/locale";
 
 import "./globals.css";
 
@@ -43,18 +44,31 @@ const gillSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${siteName} — Enter The Living Tarot`,
-  description:
-    "A cinematic interpretation of the Major Arcana. Reveal a card and experience The Living Tarot one story at a time.",
+  metadataBase: new URL(siteUrl()),
+  ...buildMetadata({
+    path: "/",
+    title: "Enter The Living Tarot",
+    description:
+      "A cinematic interpretation of the Major Arcana. Reveal a card and experience The Living Tarot one story at a time.",
+  }),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="en"
+      lang={currentLocale()}
       className={`overflow-x-hidden ${magically.variable} ${cinzel.variable} ${gillSans.variable}`}
     >
-      <body className="relative flex min-h-screen flex-col overflow-x-hidden bg-night">{children}</body>
+      {/*
+        **`clip` on `body`, `hidden` on `html`, and the difference is sticky.**
+        `html`'s `hidden` goes to the viewport, which is what keeps a sideways
+        scrollbar away. A second `hidden` here made `body` a scroll container
+        of its own — one that never scrolls — so every `position: sticky`
+        inside it stuck to `body` and never moved (the legal and FAQ contents
+        columns, December 2026). `clip` hides the overflow without making a
+        scroll container.
+      */}
+      <body className="relative flex min-h-screen flex-col overflow-x-clip bg-night">{children}</body>
     </html>
   );
 }

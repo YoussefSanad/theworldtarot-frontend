@@ -1,0 +1,120 @@
+{
+  "contentsLabel": "En esta página",
+  "questionsLead": "¿Tienes preguntas sobre esta política?",
+  "questionsLink": "Escríbenos",
+  "pages": {
+    "privacy": {
+      "title": "Política de Privacidad",
+      "metaDescription": "Cómo The World Tarot recoge, utiliza y protege tu información personal.",
+      "intro": [
+        "Tu privacidad nos importa. Esta política explica qué información recogemos cuando visitas The World Tarot, por qué la recogemos y qué opciones tienes."
+      ],
+      "sections": {
+        "information-we-collect": {
+          "heading": "Información que recogemos",
+          "body": [
+            "Cuando compras una lectura o un pase a la Sala de Proyección, recogemos tu dirección de correo, tu nombre si nos lo das y la pregunta que quieres que responda tu lectura.",
+            "Cuando nos envías un mensaje, recogemos tu nombre, tu dirección de correo y lo que escribes. Cuando te unes a nuestra lista de correo, recogemos tu dirección y, si nos lo das, tu nombre.",
+            "No recogemos ni guardamos los datos de tu tarjeta. Los pagos los gestiona por completo nuestro proveedor de pagos."
+          ]
+        },
+        "how-we-use-it": {
+          "heading": "Cómo usamos tu información",
+          "body": [
+            "Usamos tu información para preparar y entregar tu lectura, darte acceso a la Sala de Proyección, responder a tus mensajes y enviarte correos sobre tu pedido.",
+            "Si te has unido a nuestra lista de correo, te enviamos reflexiones y novedades de vez en cuando. Puedes darte de baja en cualquier momento con el enlace que incluye cada correo."
+          ]
+        },
+        "services-we-use": {
+          "heading": "Servicios que utilizamos",
+          "body": [
+            "Los pagos los procesa Stripe. Nuestra lista de correo se gestiona con Mailchimp. Estos proveedores tratan tu información en nuestro nombre y conforme a sus propios compromisos de privacidad."
+          ]
+        },
+        "cookies-and-storage": {
+          "heading": "Cookies y almacenamiento local",
+          "body": [
+            "Usamos un pequeño número de cookies para mantener tu sesión iniciada y proteger el pago. Tu navegador también recuerda preferencias como el idioma y la moneda que has elegido.",
+            "No las usamos para seguirte por otros sitios web."
+          ]
+        },
+        "how-long-we-keep-it": {
+          "heading": "Cuánto tiempo la conservamos",
+          "body": [
+            "Conservamos la información de los pedidos el tiempo necesario para ofrecerte tus lecturas y tu acceso a la Sala de Proyección y para cumplir nuestras obligaciones legales, y los mensajes el tiempo necesario para ayudarte."
+          ]
+        },
+        "your-rights": {
+          "heading": "Tus derechos",
+          "body": [
+            "Según dónde vivas, puedes tener derecho a acceder, corregir o eliminar la información personal que guardamos sobre ti, o a oponerte a cómo la usamos. Para hacer una solicitud, escríbenos."
+          ]
+        },
+        "changes": {
+          "heading": "Cambios en esta política",
+          "body": [
+            "Podemos actualizar esta política de vez en cuando. La fecha al principio de la página indica cuándo cambió por última vez."
+          ]
+        }
+      }
+    },
+    "terms": {
+      "title": "Términos y Condiciones",
+      "metaDescription": "Los términos que se aplican cuando usas The World Tarot y compras una lectura o un pase a la Sala de Proyección.",
+      "intro": [
+        "Estos términos se aplican siempre que usas The World Tarot, compras una lectura o un pase a la Sala de Proyección, o regalas una lectura. Léelos con atención. Al usar el sitio, los aceptas."
+      ],
+      "sections": {
+        "about-our-readings": {
+          "heading": "Sobre nuestras lecturas",
+          "body": [
+            "Las lecturas de tarot se ofrecen para la reflexión, la introspección y el entretenimiento. No sustituyen el consejo profesional médico, psicológico, legal ni financiero, y las decisiones que tomes tras una lectura son tuyas."
+          ]
+        },
+        "orders-and-delivery": {
+          "heading": "Pedidos y entrega",
+          "body": [
+            "Las lecturas se preparan personalmente y se entregan como PDF a la dirección de correo usada en el pago, en el plazo indicado en la página de cada lectura. Asegúrate de que la dirección que nos das es correcta.",
+            "Si tu lectura no ha llegado en ese tiempo, revisa tu carpeta de spam y después escríbenos."
+          ]
+        },
+        "prices-and-payment": {
+          "heading": "Precios y pago",
+          "body": [
+            "Los precios se muestran en el pago en la moneda que elijas. El importe completo se cobra al hacer el pedido y Stripe lo procesa de forma segura."
+          ]
+        },
+        "viewing-room-pass": {
+          "heading": "El pase a la Sala de Proyección",
+          "body": [
+            "Un pase a la Sala de Proyección te da acceso personal y de por vida a The Living Tarot mientras la Sala de Proyección se siga ofreciendo. Es para tu uso propio y no puede compartirse, revenderse ni redistribuirse."
+          ]
+        },
+        "gifts": {
+          "heading": "Regalos",
+          "body": [
+            "Un código de regalo contiene una sola lectura y no caduca. Los códigos de regalo no pueden canjearse por dinero. Guarda bien tu código, ya que un código canjeado no puede volver a usarse."
+          ]
+        },
+        "refunds": {
+          "heading": "Reembolsos",
+          "body": [
+            "Como las lecturas son personales y se entregan en formato digital, todas las compras son definitivas."
+          ]
+        },
+        "intellectual-property": {
+          "heading": "Obra y contenidos",
+          "body": [
+            "Todas las ilustraciones, películas, textos y demás contenidos de este sitio pertenecen a The World Tarot o a sus licenciantes. No puedes copiarlos, reproducirlos ni distribuirlos sin nuestro permiso por escrito. Tu lectura es tuya para uso personal."
+          ]
+        },
+        "changes": {
+          "heading": "Cambios en estos términos",
+          "body": [
+            "Podemos actualizar estos términos de vez en cuando. La versión que se aplica a un pedido es la que aparecía en el sitio cuando lo hiciste."
+          ]
+        }
+      }
+    }
+  }
+}

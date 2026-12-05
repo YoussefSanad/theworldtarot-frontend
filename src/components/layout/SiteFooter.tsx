@@ -1,9 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { Fragment } from "react";
 
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
-import { SocialIcon } from "@/components/ui/SocialIcon";
-import { copyright, footerNav, socialLinks } from "@/content/site";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { chrome, copyright, footerNav, socialHeading } from "@/content/site";
 import { surfaces } from "@/lib/assets";
 
 export function SiteFooter() {
@@ -22,31 +24,14 @@ export function SiteFooter() {
           <span aria-hidden className="hidden w-px self-stretch bg-ash lg:block" />
 
           <section className="flex flex-col items-center gap-[0.9em]">
-            <h2 className="font-display text-h2 text-ash">FOLLOW THE JOURNEY:</h2>
-            {/*
-              Same gold as the newsletter's submit, so `.btn-gold` carries the
-              gradient, the ink-deep glyph colour and the hover glow rather than
-              this restating them.
-            */}
-            <ul className="flex items-center gap-[1.5rem]">
-              {socialLinks.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    aria-label={item.label}
-                    className="btn btn-gold size-[2.75rem] rounded-full [--btn-hover-scale:1.08]"
-                  >
-                    <SocialIcon name={item.icon} className="size-[1.5rem]" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h2 className="font-display text-h2 text-ash">{socialHeading}</h2>
+            <SocialLinks />
           </section>
         </div>
 
         {/* Margin rather than a wider column gap, which also sets nav-to-copyright. */}
         <nav
-          aria-label="Footer"
+          aria-label={chrome.footerNavLabel}
           className="mt-[clamp(0.75rem,1.6vw,1.875rem)] flex flex-wrap items-center justify-center text-note text-ash"
         >
           {footerNav.map((link, index) => (

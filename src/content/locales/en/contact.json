@@ -1,0 +1,44 @@
+{
+  "title": "Contact",
+  "metaDescription": "Send a message to The World Tarot about a reading, a gift, the Viewing Room or anything else.",
+  "eyebrow": "we would love to hear from you.",
+  "heading": "Get in Touch",
+  "intro": "A question about a reading, a gift that has not arrived, or simply a thought to share. Write to us and we will reply by email.",
+  "form": {
+    "heading": "Send a Message",
+    "nameLabel": "Your name",
+    "emailLabel": "Your email",
+    "subjectLabel": "Subject",
+    "optional": "optional",
+    "messageLabel": "Your message",
+    "count": "{count} of {max}",
+    "keepInTouch": "Keep me in touch",
+    "keepInTouchDetail": "I agree to receive emails from The World Tarot and understand I can unsubscribe any time.",
+    "honeypotLabel": "Leave this field empty",
+    "submitLabel": "Send message",
+    "sendingLabel": "Sending…"
+  },
+  "sent": {
+    "heading": "Thank you",
+    "body": "Your message is on its way to us.",
+    "again": "Send another message"
+  },
+  "errors": {
+    "fields": {
+      "name": "Please tell us your name.",
+      "email": "That address was not accepted. Please check it and try again.",
+      "subject": "Please shorten the subject.",
+      "message": "Please write a little more, at least {min} characters.",
+      "locale": "Something went wrong at our end. Please try again."
+    },
+    "rate-limited": "That was a few messages in quick succession. Please wait a minute and try again.",
+    "unknown": "We could not send your message just now. Your words are still here, so please try again shortly, or reach us on Instagram or Facebook."
+  },
+  "aside": {
+    "heading": "Find Us",
+    "body": "Follow along for reflections and readings from sacred places around the world.",
+    "dmNote": "You are also welcome to send us a direct message on Instagram or Facebook.",
+    "faqLead": "Looking for a quick answer?",
+    "faqLink": "Read the FAQ"
+  }
+}
