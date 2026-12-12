@@ -68,6 +68,28 @@ The key is publishable, not secret: it ships in the bundle by design and
 identifies the account rather than authorising anything. The secret key is the
 backend's and never appears in this repository.
 
+## The site URL
+
+`NEXT_PUBLIC_SITE_URL` is the origin the export is served from:
+`https://staging.theworldtarot.com` on staging, `https://theworldtarot.com` in
+production. Every canonical, Open Graph URL and sitemap entry is built from it
+(`siteUrl` in [`src/lib/seo.ts`](src/lib/seo.ts)), and a static export has no
+request to infer an origin from, so it is configuration like the API base.
+
+The guard lives in `seo.ts`, not in the config files, so it fires later than
+the other two. It goes off when Next collects page data, and the first page to
+hit it names the failure:
+
+```
+Error: Failed to collect configuration for /_not-found
+  [cause]: Error: NEXT_PUBLIC_SITE_URL is unset, so every canonical, Open Graph and sitemap URL in this build would point at localhost. ...
+```
+
+`/_not-found` is only the first page it reached, not the problem. `next dev`
+falls back to `http://localhost:3000` so a fresh clone still runs, but a
+production build without the variable is refused, and `ALLOW_LOCAL_API_BUILD`
+does not exempt it.
+
 ## The checkout probe
 
 `/checkout-probe/` places a real pending order against the API the build points
@@ -124,10 +146,11 @@ request and serves nothing.
 
 Workers Builds builds every pushed branch, not only `staging`, and reports the
 result as the `Workers Builds: staging-theworldtarot` check on the commit and
-its PR. Nothing in this repository supplies `NEXT_PUBLIC_API_BASE_URL` or
-`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (`.env*` is gitignored), so every build
-reads them from the Worker's build variables in the Cloudflare dashboard. A
-branch build that does not receive them stops at the first guard:
+its PR. Nothing in this repository supplies `NEXT_PUBLIC_API_BASE_URL`,
+`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` or `NEXT_PUBLIC_SITE_URL` (`.env*` is
+gitignored), so every build reads them from the Worker's build variables in the
+Cloudflare dashboard. A branch build that does not receive them stops at the
+first guard:
 
 ```
 Error: NEXT_PUBLIC_API_BASE_URL is unset, so the export has no API to talk to ...
@@ -138,10 +161,16 @@ That is the guard working, not a broken build. Until November 2026 every
 feature-branch build failed this way while the merge into `staging` passed
 with the identical tree
 ([#166](https://github.com/YoussefSanad/theworldtarot-frontend/issues/166)).
+The same thing happened again when the SEO baseline added
+`NEXT_PUBLIC_SITE_URL` without adding it to the dashboard. Those builds got
+past both config guards and failed later, at `/_not-found` (see
+[The site URL](#the-site-url)).
 
-The fix is in the dashboard, never in the repo: give non-production branch
-builds the same two build variables staging has (the staging API host and the
-`pk_test_` key). Do not commit an `.env.production` or a fallback in the config
+The fix is in the dashboard, never in the repo: give staging and every
+non-production branch build all three build variables (the staging API host,
+the `pk_test_` key and `https://staging.theworldtarot.com`). **A change that
+adds a `NEXT_PUBLIC_` variable is not finished until the dashboard has it.**
+Do not commit an `.env.production` or a fallback in the config
 to make the check green: it would turn a build that fails loudly into one
 that quietly targets the wrong API, which is the failure the guards are there
 to prevent.

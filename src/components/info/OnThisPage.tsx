@@ -50,7 +50,7 @@ export function OnThisPage({ label, items }: { label: string; items: readonly { 
               aria-current={active === item.id ? "true" : undefined}
               className="legal-toc-link"
             >
-              <span className="legal-numeral text-right">{toRoman(index + 1)}.</span>
+              <span className="legal-numeral text-left">{toRoman(index + 1)}.</span>
               <span>{item.label}</span>
             </a>
           </li>

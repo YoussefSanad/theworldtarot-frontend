@@ -99,7 +99,18 @@ export function MonthAheadForSale() {
         </Container>
       </Section>
 
-      <ReadingFeatures />
+      {/*
+        The compass row at the size the other two reading pages draw it. This
+        page left `.reading-page` when it took its own layout — its panels
+        carry their own factors — but `ReadingFeatures` sizes its compasses and
+        gaps off `--reading-scale`, and at 1 a 132px compass leaves the column
+        beside it short of "Each reading unfolds through the": that prop ran to
+        three lines and the row stopped lining up. The scale only, not the
+        rhythm, so the air above the row stays this page's own.
+      */}
+      <div className="[--reading-scale:0.85]">
+        <ReadingFeatures />
+      </div>
 
       {/*
         The frame draws this button and gives it nowhere to go. On a page that

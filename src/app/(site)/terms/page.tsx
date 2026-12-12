@@ -20,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function TermsRoute() {
   return (
-    <div data-page="legal" data-masthead="ink">
+    <div data-page="legal">
       <PageAtmosphere variant="card-reference" />
       <LegalPage slug="terms" />
     </div>

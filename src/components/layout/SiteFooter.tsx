@@ -23,8 +23,9 @@ export function SiteFooter() {
 
           <span aria-hidden className="hidden w-px self-stretch bg-ash lg:block" />
 
-          <section className="flex flex-col items-center gap-[0.9em]">
-            <h2 className="font-display text-h2 text-ash">{socialHeading}</h2>
+          {/* Kept from shrinking on desktop so the heading stays on one line beside the newsletter form. */}
+          <section className="flex flex-col items-center gap-[0.9em] lg:shrink-0">
+            <h2 className="font-display text-h2 text-ash lg:whitespace-nowrap">{socialHeading}</h2>
             <SocialLinks />
           </section>
         </div>

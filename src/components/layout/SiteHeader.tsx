@@ -419,14 +419,15 @@ export function SiteHeader() {
                         group's own page is not reachable from its label it is
                         not reachable at all now that OVERVIEW has gone from
                         the children. See `NavGroup` in `content/site.ts`.
+                        Marked for its whole section, as on desktop.
                       */}
-                      <Link
+                      <NavMarkLink
                         href={item.href}
-                        className="flex min-h-[44px] items-center text-(--header-ink) tracking-[0.01em] transition-colors hover:text-(--header-accent) focus-visible:text-(--header-accent)"
+                        className="flex min-h-[44px] items-center"
                         onClick={closeMenu}
                       >
                         {item.label}
-                      </Link>
+                      </NavMarkLink>
                       <div className="flex flex-col gap-1 border-l border-(--edge-gold) pl-5">
                         {item.children.map((child) => (
                           <NavMarkLink
