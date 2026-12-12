@@ -55,6 +55,7 @@ export function NavDropdown({ group, className }: { group: NavGroup; className?:
   const reducedMotion = useReducedMotion();
   const panelId = useId();
   const pathname = usePathname();
+  const current = navAriaCurrent(pathname, group.href);
 
   const cancelClose = () => {
     if (closeTimer.current === null) return;
@@ -141,17 +142,29 @@ export function NavDropdown({ group, className }: { group: NavGroup; className?:
         setOpen(false);
       }}
     >
-      <span className="inline-flex items-center gap-[0.4em]">
-        {/*
-          **The label is not marked**, whatever page the visitor is on. The
-          current page is shown by its own row in the panel (see
-          `NavDropdownLink`), not by the group's name above it.
-        */}
+      {/*
+        **The label is marked for its whole section**, the way the plain top
+        links are: READINGS on `/readings/` and every reading under it, LIBRARY
+        on the grid, the suits and every card. Until December 2026 it stayed
+        unmarked and the current page showed only as a row inside the panel —
+        which is closed most of the time, so a visitor on a reading saw nothing
+        in the bar say where they were.
+
+        The bar and wash (`.nav-top-link`) sit on this wrapper rather than the
+        link so they take in the chevron too. `data-current` carries the state
+        for the CSS; `aria-current` stays on the link, where a screen reader
+        hears it.
+      */}
+      <span
+        data-current={current ? "" : undefined}
+        className="nav-top-link relative inline-flex items-center gap-[0.4em]"
+      >
         <Link
           href={group.href}
+          aria-current={current}
           className={cn(
-            "text-(--header-ink) tracking-[0.01em] transition-colors hover:text-(--header-accent) focus-visible:text-(--header-accent)",
-            open && "text-(--header-accent)",
+            "tracking-[0.01em] transition-colors hover:text-(--header-accent) focus-visible:text-(--header-accent)",
+            open || current ? "text-(--header-accent)" : "text-(--header-ink)",
           )}
           onClick={() => {
             cancelClose();
@@ -181,7 +194,10 @@ export function NavDropdown({ group, className }: { group: NavGroup; className?:
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
           aria-label={`${group.label} menu`}
-          className="inline-flex cursor-pointer items-center text-(--header-ink) transition-colors hover:text-(--header-accent) focus-visible:text-(--header-accent)"
+          className={cn(
+            "inline-flex cursor-pointer items-center transition-colors hover:text-(--header-accent) focus-visible:text-(--header-accent)",
+            current ? "text-(--header-accent)" : "text-(--header-ink)",
+          )}
         >
           <ChevronIcon className={cn("size-[0.55em] transition-transform duration-300 ease-(--ease-veil)", open && "-rotate-180")} />
         </button>

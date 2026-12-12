@@ -20,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactRoute() {
   return (
-    <div data-page="contact" data-masthead="ink">
+    <div data-page="contact">
       <PageAtmosphere variant="card-reference" />
       <ContactPage />
     </div>

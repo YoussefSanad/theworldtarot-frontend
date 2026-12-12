@@ -11,9 +11,9 @@ import { cn } from "@/lib/cn";
  * A primary-nav link that marks the page the visitor is on — the plain
  * desktop links and the drawer's rows.
  *
- * **A dropdown group's own label is deliberately not one of these.** LIBRARY
- * and READINGS stay unmarked on every page; the current page is shown by its
- * row inside the panel (desktop) or under the label (drawer) instead.
+ * A dropdown group's label is one of these in the drawer, marked for its
+ * whole section like any top-level item. On desktop `NavDropdown` draws its
+ * own label, with the same section rule and the bar's mark.
  *
  * **The mark is the localization dropdown's own**: gold text and the small gold
  * point (`.menu-option-dot`) carrying `--glow-gold`, with `aria-current` in the

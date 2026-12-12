@@ -731,7 +731,18 @@
     --block-scale: var(--reading-scale);
 
     --measure-reading: calc(min(var(--container-reading), 74.531vw) * var(--content-scale) * var(--reading-scale));
-    --measure-reading-props: var(--measure-reading);
+    /*
+      **The compass row keeps the page's unshrunk measure, and stands proud of
+      the panels to do it.** Its compasses and gaps take `--reading-scale`, but
+      its type is `--text-caption`, which does not — so a row cut down with the
+      panels lost 15% of its width while the words it holds stayed the same
+      size. The longest phrase, "Each reading unfolds through the", wants about
+      13.7em; at the shrunk measure the column beside each compass was ~11.2em
+      at every width from 1152 up, so two of the three descriptions broke inside
+      that phrase and ran to three lines, and the third — still two — sat lower
+      than its siblings. At this width the phrase clears its column by ~5%.
+    */
+    --measure-reading-props: calc(min(var(--container-reading), 74.531vw) * var(--content-scale));
   }
 
   /*
@@ -3404,7 +3415,8 @@
   }
 
   .nav-top-link[aria-current="page"]::after,
-  .nav-top-link[aria-current="true"]::after {
+  .nav-top-link[aria-current="true"]::after,
+  .nav-top-link[data-current]::after {
     background-color: rgba(223, 200, 148, 0.09);
   }
 
@@ -3423,7 +3435,8 @@
   }
 
   .nav-top-link[aria-current="page"]::before,
-  .nav-top-link[aria-current="true"]::before {
+  .nav-top-link[aria-current="true"]::before,
+  .nav-top-link[data-current]::before {
     transform: scaleY(1);
   }
 
@@ -3481,17 +3494,6 @@
   .nav-menu-option[aria-current="page"]::before,
   .nav-menu-option[aria-current="true"]::before {
     transform: scaleY(1);
-  }
-
-  /*
-    **A navy masthead for pages whose sky starts at the top.** The header has
-    no background of its own; every other page's atmosphere paints flat ink
-    behind it. The info pages (FAQ, Contact, Privacy, Terms) reuse the account
-    pages' night sky, which runs up behind the masthead, so they carry
-    `data-masthead="ink"` and the header paints the ink itself.
-  */
-  body:has([data-masthead="ink"]) .site-masthead {
-    background-color: var(--color-ink);
   }
 
   /*

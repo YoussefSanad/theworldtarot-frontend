@@ -26,7 +26,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function FaqRoute() {
   return (
-    <div data-page="faq" data-masthead="ink">
+    <div data-page="faq">
       <PageAtmosphere variant="card-reference" />
       <JsonLd data={faqStructuredData()} />
       <FaqPage />
