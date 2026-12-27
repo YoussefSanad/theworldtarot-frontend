@@ -316,3 +316,22 @@ export const library = {
  * to be the reference pages that have their own issues and their own designs.
  */
 export const comingSoon = copy.comingSoon;
+
+/**
+ * The slug of the Major Arcana card with this number, or `null`.
+ *
+ * Frontend #202. The One Card Reading's panel gets `card.number` from the API
+ * (`POST /readings/lookup`) and needs the slug to find the card's keywords and
+ * its Library page. `majorArcana` is in deck order, so the number is the index;
+ * `library.test.ts` pins that against every card's own numeral, which is the
+ * authority because it is drawn on the card.
+ *
+ * **`null` for a number this site has no card for**, rather than a throw. A
+ * card added in the panel beyond the twenty-two has no content here, and the
+ * panel shows the API's name with no keyword line instead of failing.
+ */
+export function cardSlugForNumber(number: number): string | null {
+  if (!Number.isInteger(number) || number < 0 || number >= majorArcana.length) return null;
+
+  return majorArcana[number].slug;
+}

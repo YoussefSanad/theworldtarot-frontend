@@ -1,6 +1,7 @@
 {
   "the-fool": {
     "keywords": "Asombro • Confianza • Comienzo",
+    "reversedKeywords": "",
     "subtitle": "Entra en lo desconocido",
     "essay": [
       "El Loco es el arquetipo del comienzo sagrado: el momento en que la posibilidad sigue abierta y el futuro aún no se ha estrechado en una forma. A menudo se lo malinterpreta como ingenuo o descuidado, pero El Loco entiende que la transformación rara vez empieza con un conocimiento completo. Todo viaje que importa llega a un punto en que la lógica termina y empieza la confianza.",
@@ -54,6 +55,7 @@
   },
   "the-magician": {
     "keywords": "VOLUNTAD • ENFOQUE • CREACIÓN",
+    "reversedKeywords": "",
     "subtitle": "Como es arriba, es abajo",
     "essay": [
       "La creación empieza cuando la posibilidad recibe una dirección. El Mago representa el momento en que una idea sale de la imaginación y empieza a volverse real. La inspiración está presente, pero es la intención — la atención, la elección y la acción — la que le da forma.",
@@ -105,6 +107,7 @@
   },
   "the-high-priestess": {
     "keywords": "MISTERIO • INTUICIÓN • QUIETUD",
+    "reversedKeywords": "",
     "subtitle": "Lo oculto busca revelarse",
     "essay": [
       "La Sacerdotisa aparece cuando algo importante aún no se ve del todo. Representa la intuición, el saber interior y esa inteligencia serena que reconoce lo que late bajo la superficie. No todo se anuncia. Hay conocimiento que llega como una sensación, un patrón, un sueño o una certeza que todavía no sabes explicar.",
@@ -155,6 +158,7 @@
   },
   "the-empress": {
     "keywords": "abundancia • facilidad • plenitud",
+    "reversedKeywords": "",
     "subtitle": "Todo se mueve hacia su plenitud",
     "essay": [
       "El crecimiento empieza con lo que elegimos cuidar. La Emperatriz representa la creación, la abundancia y el poder de dar atención sostenida a lo que importa. Una idea, una relación, una oportunidad o una parte de ti puede estar lista para desarrollarse en algo más pleno.",
@@ -207,6 +211,7 @@
   },
   "the-emperor": {
     "keywords": "autoridad •estructura • liderazgo",
+    "reversedKeywords": "",
     "subtitle": "Lo que se ordena gana fuerza",
     "essay": [
       "Lo que se construye con propósito tiene la fuerza para perdurar. El Emperador representa el orden, la responsabilidad, los límites y la capacidad de sostener lo que se ha construido. Su autoridad no viene del control ni del dominio, sino de la firmeza, la claridad y la disposición a cargar con la responsabilidad a lo largo del tiempo.",
@@ -258,6 +263,7 @@
   },
   "the-high-priest": {
     "keywords": "RITUAL • AUTORIDAD • CREENCIA",
+    "reversedKeywords": "",
     "subtitle": "Ninguna verdad llega intacta",
     "essay": [
       "El Sumo Sacerdote representa las tradiciones, las enseñanzas y los rituales con los que el conocimiento se conserva y se transmite. El sentido rara vez se encuentra en soledad: se forma a través de símbolos, relatos, lenguaje y sistemas de creencia que unen una generación con la siguiente.",
@@ -310,6 +316,7 @@
   },
   "the-lovers": {
     "keywords": "Vínculo • Elección • Unión",
+    "reversedKeywords": "",
     "subtitle": "Unirse es transformarse",
     "essay": [
       "Los Enamorados no empiezan con el romance. Empiezan con el reconocimiento: esa sensación inquietante de encontrar a una persona, un camino o una posibilidad que resulta familiar antes de poder explicarse. La carta aparece en momentos de convergencia, cuando la atracción y la elección parecen ocupar el mismo espacio.",
@@ -361,6 +368,7 @@
   },
   "the-chariot": {
     "keywords": "Voluntad • Rumbo • Triunfo",
+    "reversedKeywords": "",
     "subtitle": "Lo que se guía llega",
     "essay": [
       "El Carro representa el momento en que el movimiento se vuelve intencionado. Aparece cuando algo dentro de ti se ha hecho más fuerte que la duda y genera la determinación de avanzar incluso antes de que todas las preguntas tengan respuesta.",
@@ -412,6 +420,7 @@
   },
   "strength": {
     "keywords": "Valor • Contención • Entrega",
+    "reversedKeywords": "",
     "subtitle": "Lo que es suave perdura.",
     "essay": [
       "La Fuerza representa un poder interior que no se apoya en el dominio ni en el control. Aparece en momentos que piden firmeza: sostener la incertidumbre, cuidar de algo difícil, mantener un límite o encarar el miedo sin quedar gobernada por él. Su poder se revela más por la constancia que por la fuerza.",
@@ -464,6 +473,7 @@
   },
   "the-hermit": {
     "keywords": "Soledad • Reflexión • Sabiduría",
+    "reversedKeywords": "",
     "subtitle": "Lo que se busca espera dentro",
     "essay": [
       "El Ermitaño representa la distancia elegida: el apartarse del ruido y de las expectativas para encontrar algo más callado y más duradero. Aparece en periodos de retiro, de reflexión o de reorientación, cuando las respuestas conocidas ya no parecen bastar y entender pide otra clase de atención.",
@@ -516,6 +526,7 @@
   },
   "the-wheel": {
     "keywords": "Cambio • Ciclos • Destino",
+    "reversedKeywords": "",
     "subtitle": "La Rueda está girando",
     "essay": [
       "La Rueda representa un movimiento que escapa al control de cada cual —la fuerza giratoria por la que toman forma los comienzos, los finales, los encuentros y las transformaciones. Aparece cuando los acontecimientos parecen reordenarse y traen oportunidades inesperadas, finales o encuentros que alteran el rumbo de lo que viene.",
@@ -568,6 +579,7 @@
   },
   "justice": {
     "keywords": "Verdad • Equilibrio • Consecuencia",
+    "reversedKeywords": "",
     "subtitle": "La verdad se hace evidente",
     "essay": [
       "Algunas fuerzas se anuncian de inmediato. La Justicia trabaja más despacio. Se revela por acumulación: el reconocimiento de que los actos, las intenciones y las consecuencias siguen dando forma a lo que viene. Aparece cuando algo debe sopesarse con claridad y lo que ha quedado a la vista ya no puede ignorarse.",
@@ -620,6 +632,7 @@
   },
   "the-hangman": {
     "keywords": "ENTREGA • QUIETUD • PERSPECTIVA",
+    "reversedKeywords": "",
     "subtitle": "Otra manera de ver",
     "essay": [
       "El Colgado representa el momento en que el movimiento cede a la quietud. Aparece cuando empujar hacia delante ya no trae claridad y algo necesita tiempo o espacio antes de que el paso siguiente se vea. Lo que parece una demora puede permitir que surja otra comprensión.",
@@ -670,6 +683,7 @@
   },
   "death": {
     "keywords": "Finales • Soltar • Transformación",
+    "reversedKeywords": "",
     "subtitle": "Un final abre paso",
     "essay": [
       "La Muerte representa el final de una forma conocida: una relación, un papel, una creencia o un modo de vivir que ya no puede continuar como hasta ahora. Aparece cuando algo ha cumplido su recorrido, y la tarea es reconocer lo que se está yendo en lugar de mantenerlo vivo por costumbre o por apego.",
@@ -720,6 +734,7 @@
   },
   "temperance": {
     "keywords": "Equilibrio • Integración • Moderación",
+    "reversedKeywords": "",
     "subtitle": "El equilibrio justo toma forma",
     "essay": [
       "La Templanza representa el proceso de poner elementos distintos en una relación que funcione. Aparece cuando una situación pide paciencia, ajuste y atención a la proporción. En lugar de ir hacia un extremo, invita a una respuesta que deje sitio a más de una necesidad o perspectiva.",
@@ -770,6 +785,7 @@
   },
   "the-devil": {
     "keywords": "Deseo • Apego • Atadura",
+    "reversedKeywords": "",
     "subtitle": "Lo que te sujeta se hace visible",
     "essay": [
       "El Diablo representa los apegos que ganan poder sobre la elección. Aparece cuando un deseo, un hábito, una relación o una creencia empieza a determinar qué se siente posible. Algo puede dar placer, seguridad o pertenencia mientras hace cada vez más difícil actuar con libertad.",
@@ -820,6 +836,7 @@
   },
   "the-tower": {
     "keywords": "Ruptura • Revelación • Liberación",
+    "reversedKeywords": "",
     "subtitle": "Lo que no puede sostenerse empieza a caer",
     "essay": [
       "La Torre golpea lo que parecía estar fuera de toda duda. Una revelación, una ruptura o un cambio súbito atraviesa el orden conocido y desestabiliza las creencias que le daban coherencia. Lo que se sentía seguro puede dejar de ser fiable, y lo que antes lo explicaba todo ya no alcanza para dar cuenta de lo que ocurre.",
@@ -870,6 +887,7 @@
   },
   "the-star": {
     "keywords": "Esperanza • Renovación • Apertura",
+    "reversedKeywords": "",
     "subtitle": "Vuelve el sentido de lo posible",
     "essay": [
       "La esperanza puede volver antes de que haya prueba alguna de que las circunstancias hayan cambiado. La Estrella aparece en esa apertura serena, cuando la vida vuelve a sentirse posible. Algo lleva la atención hacia fuera —un momento de belleza, una amabilidad inesperada, el deseo de crear— y el futuro se vuelve algo más que la prolongación de lo ya ocurrido.",
@@ -920,6 +938,7 @@
   },
   "the-moon": {
     "keywords": "Incertidumbre • Instinto • Misterio",
+    "reversedKeywords": "",
     "subtitle": "Lo conocido toma una forma desconocida",
     "essay": [
       "A la luz de la luna, un paisaje conocido puede volverse difícil de leer. Las formas siguen visibles, pero sus contornos se ablandan, y la imaginación rellena lo que no se ve con claridad. La Luna aparece cuando el sentimiento, el instinto y la incertidumbre entran en el mismo espacio. Puede que algo se mueva bajo la conciencia antes de que haya palabras para entenderlo.",
@@ -970,6 +989,7 @@
   },
   "the-sun": {
     "keywords": "Alegría • Vitalidad • Claridad",
+    "reversedKeywords": "",
     "subtitle": "La vida sale plenamente a la luz",
     "essay": [
       "Hay momentos en que estar viva se siente sencillo. La calidez, el vínculo y la comprensión llegan juntos, y la energía que estaba atrapada en la duda vuelve a quedar disponible. El Sol trae esa franqueza de la experiencia. Algo puede verse con claridad, disfrutarse sin reservas o recibirse con una respuesta entera.",
@@ -1020,6 +1040,7 @@
   },
   "judgement": {
     "keywords": "Despertar • Balance • Renovación",
+    "reversedKeywords": "",
     "subtitle": "Una llamada que ya no puede ignorarse",
     "essay": [
       "Algo que se daba por cerrado empieza a pedir una respuesta. Una decisión, una parte del pasado sin terminar o una posibilidad apartada hace tiempo vuelve con otro peso. El Juicio marca un momento de reconocimiento en el que el sentido de una vida o de una experiencia puede replantearse. Lo ocurrido permanece, pero la comprensión de ello está cambiando.",
@@ -1070,6 +1091,7 @@
   },
   "the-world": {
     "keywords": "Culminación • Plenitud • Totalidad",
+    "reversedKeywords": "",
     "subtitle": "Todo se reúne cuando un ciclo llega a su culminación",
     "essay": [
       "Lo que se venía desplegando llega a un punto en que su sentido puede verse entero. Una empresa, una relación o un periodo de crecimiento alcanza su culminación y permite que sus experiencias separadas encuentren su lugar dentro de un patrón mayor. El Mundo marca un momento de plenitud en el que lo vivido puede reconocerse e integrarse. Puede haber satisfacción, alivio o tristeza al llegar aquí. Un final no tiene que ser perfecto para estar completo.",

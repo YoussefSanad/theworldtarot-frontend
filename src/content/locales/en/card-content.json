@@ -1,6 +1,7 @@
 {
   "the-fool": {
     "keywords": "Wonder • Trust • Beginning",
+    "reversedKeywords": "",
     "subtitle": "Step into the unknown",
     "essay": [
       "The Fool is the archetype of sacred beginning—the moment when possibility remains open and the future has not yet narrowed into form. Often misunderstood as naïve or careless, The Fool understands that transformation rarely begins with complete knowledge. Every meaningful journey reaches a point where logic ends and trust begins.",
@@ -54,6 +55,7 @@
   },
   "the-magician": {
     "keywords": "WILL • FOCUS • CREATION",
+    "reversedKeywords": "",
     "subtitle": "As above, so below",
     "essay": [
       "Creation begins when possibility is given direction. The Magician represents the moment an idea moves beyond imagination and starts becoming real. Inspiration is present, but it is intention—attention, choice, and action—that gives it form.",
@@ -105,6 +107,7 @@
   },
   "the-high-priestess": {
     "keywords": "MYSTERY • INTUITION • STILLNESS",
+    "reversedKeywords": "",
     "subtitle": "What is hidden seeks to be revealed",
     "essay": [
       "The High Priestess appears when something important is not yet fully visible. She represents intuition, inner knowing, and the quiet intelligence that recognizes what lies beneath the surface. Not everything announces itself. Some knowledge arrives as a feeling, a pattern, a dream, or a certainty you cannot yet explain.",
@@ -155,6 +158,7 @@
   },
   "the-empress": {
     "keywords": "abundance • ease • fufillment",
+    "reversedKeywords": "",
     "subtitle": "All things move toward fullness",
     "essay": [
       "Growth begins with what we choose to nurture. The Empress represents creation, abundance, and the power of giving sustained attention to what matters. An idea, relationship, opportunity, or part of yourself may be ready to develop into something fuller.",
@@ -207,6 +211,7 @@
   },
   "the-emperor": {
     "keywords": "authority •structure • leadership",
+    "reversedKeywords": "",
     "subtitle": "What is ordered gains strength",
     "essay": [
       "What is built with purpose has the strength to endure. The Emperor represents order, responsibility, boundaries, and the ability to sustain what has been built. His authority does not come from control or dominance, but from steadiness, clarity, and the willingness to carry responsibility over time.",
@@ -258,6 +263,7 @@
   },
   "the-high-priest": {
     "keywords": "RITUAL • AUTHORITY • BELIEF",
+    "reversedKeywords": "",
     "subtitle": "No truth arrives untouched",
     "essay": [
       "The High Priest represents the traditions, teachings, and rituals through which knowledge is preserved and passed forward. Meaning is rarely encountered in isolation; it is shaped through symbols, stories, language, and systems of belief that connect one generation to the next.",
@@ -310,6 +316,7 @@
   },
   "the-lovers": {
     "keywords": "Connection • Choice • Union",
+    "reversedKeywords": "",
     "subtitle": "To join is to transform",
     "essay": [
       "The Lovers does not begin with romance. It begins with recognition—the unsettling sense of encountering a person, path, or possibility that feels familiar before it can be explained. The card appears at moments of convergence, when attraction and choice seem to occupy the same space.",
@@ -361,6 +368,7 @@
   },
   "the-chariot": {
     "keywords": "Will • Direction • Triumph",
+    "reversedKeywords": "",
     "subtitle": "What is guided arrives",
     "essay": [
       "The Chariot represents the moment movement becomes intentional. It appears when something within has become stronger than hesitation, creating the determination to move forward even before every question has been answered.",
@@ -412,6 +420,7 @@
   },
   "strength": {
     "keywords": "Courage • Restraint • Devotion",
+    "reversedKeywords": "",
     "subtitle": "What is gentle endures.",
     "essay": [
       "Strength represents an inner force that does not rely on domination or control. It appears in moments that demand steadiness—enduring uncertainty, caring for something difficult, holding a boundary, or meeting fear without becoming governed by it. Its power is often revealed through consistency rather than force.",
@@ -464,6 +473,7 @@
   },
   "the-hermit": {
     "keywords": "Solitude • Reflection • Wisdom",
+    "reversedKeywords": "",
     "subtitle": "What is sought waits within",
     "essay": [
       "The Hermit represents chosen distance—the movement away from noise and expectation in order to encounter something quieter and more enduring. It appears during periods of retreat, reflection, or reorientation, when familiar answers no longer seem sufficient and understanding requires a different kind of attention.",
@@ -516,6 +526,7 @@
   },
   "the-wheel": {
     "keywords": "Change • Cycles • Fate",
+    "reversedKeywords": "",
     "subtitle": "The Wheel is turning",
     "essay": [
       "The Wheel represents movement beyond individual control —the turning force through which beginnings, endings, encounters, and transformations take shape. It appears when events seem to be rearranging themselves, bringing unexpected opportunities, endings, or encounters that alter the direction of what comes next.",
@@ -568,6 +579,7 @@
   },
   "justice": {
     "keywords": "Truth • Balance • Consequence",
+    "reversedKeywords": "",
     "subtitle": "Truth becomes apparent",
     "essay": [
       "Some forces announce themselves immediately. Justice works more slowly. It reveals itself through accumulation—the recognition that actions, intentions, and consequences continue shaping what follows. It appears when something must be weighed clearly and what has become apparent can no longer be ignored.",
@@ -620,6 +632,7 @@
   },
   "the-hangman": {
     "keywords": "SURRENDER • STILLNESS • PERSPECTIVE",
+    "reversedKeywords": "",
     "subtitle": "A different way of seeing",
     "essay": [
       "The Hanged Man represents the moment when movement gives way to stillness. It appears when pushing forward no longer brings clarity, and something needs time or space before the next step becomes apparent. What feels like a delay may allow a different understanding to emerge.",
@@ -670,6 +683,7 @@
   },
   "death": {
     "keywords": "Endings • Release • Transformation",
+    "reversedKeywords": "",
     "subtitle": "An ending makes way",
     "essay": [
       "Death represents the ending of a familiar form—a relationship, role, belief, or way of living that can no longer continue as it has. It appears when something has run its course, and the task is to recognize what is passing rather than keep it alive through habit or attachment.",
@@ -720,6 +734,7 @@
   },
   "temperance": {
     "keywords": "Balance • Integration • Moderation",
+    "reversedKeywords": "",
     "subtitle": "The right balance takes shape",
     "essay": [
       "Temperance represents the process of bringing different elements into a workable relationship. It appears when a situation needs patience, adjustment, and attention to proportion. Rather than moving toward an extreme, it invites a response that makes room for more than one need or perspective.",
@@ -770,6 +785,7 @@
   },
   "the-devil": {
     "keywords": "Desire • Attachment • Bondage",
+    "reversedKeywords": "",
     "subtitle": "What holds you becomes visible",
     "essay": [
       "The Devil represents the attachments that gain power over choice. It appears when a desire, habit, relationship, or belief begins to determine what feels possible. Something may offer pleasure, security, or belonging while making it increasingly difficult to act freely.",
@@ -820,6 +836,7 @@
   },
   "the-tower": {
     "keywords": "Disruption • Revelation • Release",
+    "reversedKeywords": "",
     "subtitle": "What cannot hold begins to fall",
     "essay": [
       "The Tower strikes at what seemed beyond question. A revelation, rupture, or sudden change breaks through the familiar order, unsettling the beliefs that gave it coherence. What felt secure may no longer be trustworthy, and what once explained everything can no longer account for what is happening.",
@@ -870,6 +887,7 @@
   },
   "the-star": {
     "keywords": "Hope • Renewal • Openness",
+    "reversedKeywords": "",
     "subtitle": "A sense of possibility returns",
     "essay": [
       "Hope can return before there is any evidence that circumstances have changed. The Star appears in this quiet opening, when life begins to feel possible again. Something draws the attention outward—a moment of beauty, an unexpected kindness, a desire to create—and the future becomes more than an extension of what has already happened.",
@@ -920,6 +938,7 @@
   },
   "the-moon": {
     "keywords": "Uncertainty • Instinct • Mystery",
+    "reversedKeywords": "",
     "subtitle": "The familiar takes on an unfamiliar shape",
     "essay": [
       "In moonlight, a familiar landscape can become difficult to read. Shapes remain visible, but their edges soften, and the imagination fills what cannot be clearly seen. The Moon appears when feeling, instinct, and uncertainty enter the same space. Something may be stirring beneath awareness before there are words to understand it.",
@@ -970,6 +989,7 @@
   },
   "the-sun": {
     "keywords": "Joy • Vitality • Clarity",
+    "reversedKeywords": "",
     "subtitle": "Life comes fully into the light",
     "essay": [
       "There are moments when being alive feels uncomplicated. Warmth, connection, and understanding arrive together, and energy that was bound up in doubt becomes available again. The Sun brings this directness of experience. Something can be seen clearly, enjoyed openly, or met with a wholehearted response.",
@@ -1020,6 +1040,7 @@
   },
   "judgement": {
     "keywords": "Awakening • Reckoning • Renewal",
+    "reversedKeywords": "",
     "subtitle": "A call that can no longer be ignored",
     "essay": [
       "Something once accepted as settled begins to ask for a response. A decision, an unfinished part of the past, or a possibility long set aside returns with new significance. Judgment marks a moment of recognition in which the meaning of a life or experience can be reconsidered. What has happened remains, but the understanding of it is changing.",
@@ -1070,6 +1091,7 @@
   },
   "the-world": {
     "keywords": "Completion • Fulfillment • Wholeness",
+    "reversedKeywords": "",
     "subtitle": "Everything comes together as a cycle reaches completion",
     "essay": [
       "What has been unfolding reaches a point where its meaning can be seen as a whole. An undertaking, a relationship, or a period of growth arrives at completion, allowing its separate experiences to find their place within a larger pattern. The World marks a moment of fulfillment in which what has been lived can be recognized and integrated. There may be satisfaction, relief, or sadness in reaching this point. An ending need not be perfect to be complete.",
