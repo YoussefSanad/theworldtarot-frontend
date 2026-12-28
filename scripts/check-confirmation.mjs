@@ -537,6 +537,8 @@ async function readScreen(page) {
       follows the component; `Panel` in `CheckoutComplete.tsx` argues the swap.
     */
     sky: (await page.locator("main .page-atmosphere-library").count()) > 0,
+    /** The One Card threshold (#205), which only a One Card purchase draws. */
+    threshold: (await page.locator("main [data-threshold]").count()) > 0,
     /*
       Where this screen offers to send somebody next, as rendered.
 
@@ -819,17 +821,39 @@ const runs = [
       inverted. It is the one run in this file whose subject is "a key this
       build has never drawn", so it goes stale every time the site draws one
       more — which is a reason to pick the key that is furthest from being
-      drawn. `one-card` is not sold on a page of its own and is not giftable,
-      and the day it is, this run moves again.
+      drawn. ~~`one-card` is not sold on a page of its own and is not giftable,
+      and the day it is, this run moves again.~~ **Moved 28 December 2026**
+      (#205): `one-card` now lands on its own threshold, and FE #203 draws its
+      page. Every key the backend sells today has a screen here, so the run
+      names one it does not sell, `five-card`, which is exactly what the run is
+      about: a product the backend learns of before the site does.
     */
-    input: { stored: record(FIRST, "one-card"), query: { session_id: FIRST.sessionId } },
+    input: { stored: record(FIRST, "five-card"), query: { session_id: FIRST.sessionId } },
     claimsTheReading: true,
     assert: ({ shown }) => {
       expect("unsold reading", "still says the reading is on its way", RECEIVED.test(shown.heading), true);
       expect("unsold reading", "falls back to naming no product", /Your reading has been received/i.test(shown.text), true);
-      expect("unsold reading", "and never renders the key itself", /one-card/i.test(shown.text), false);
+      expect("unsold reading", "and never renders the key itself", /five-card/i.test(shown.text), false);
       // The one name this build does know, on a screen that was not sold it.
       expect("unsold reading", "nor some other reading's name", /Month Ahead/i.test(shown.text), false);
+    },
+  },
+  {
+    state: "A Three Card Reading was bought, which shows exactly what it showed before the One Card threshold",
+    /*
+      #205's first box, from the other side: the threshold is One Card's alone,
+      so a three-card buyer still gets the received panel, its amount, its
+      steps and its one way back, and nothing of the threshold.
+    */
+    input: { stored: record(FIRST, "three-card"), query: { session_id: FIRST.sessionId } },
+    claimsTheReading: true,
+    assert: ({ painted, shown, verifications }) => {
+      expect("three-card", "says the reading is on its way before the backend answers", RECEIVED.test(painted.heading), true);
+      expect("three-card", "names the reading that was bought", /3 Card Reading/.test(shown.text), true);
+      expect("three-card", "restates the amount", /€49/.test(shown.text), true);
+      expect("three-card", "and draws no threshold", shown.threshold, false);
+      expect("three-card", "offers BACK TO READINGS and no gold button", goldLinks(shown), []);
+      expect("three-card", "and asks the backend once", verifications, 1);
     },
   },
   {
@@ -1504,6 +1528,315 @@ for (const run of entryRuns) {
     result.visited.filter((url) => url.includes(PAY_TOKEN)),
     [],
   );
+}
+
+/*
+  ## The One Card threshold, #205
+
+  A One Card buyer's `received` is the prototype's "Arrive" scene, whose gold
+  button opens the reading link `POST /orders/status` answers once the order
+  is settled (`reading_url`, backend #146). Until then the button is disabled;
+  after thirty seconds with no link the email line replaces it. These runs
+  answer `reading_url` as the contract allows: null then a link, null for good,
+  a link at once, and a 503 on the way. The thirty seconds are fast-forwarded
+  with Playwright's clock, as the entry runs do, so nothing in the screen's own
+  timing is shortened for the check.
+
+  Each run also reads the threshold at 390px as well as 1440px, for overflow,
+  and fails on any console error or warning.
+*/
+const READING_LINK = `http://localhost:${PORT}/your-reading/#the-reading-links-own-token`;
+const oneCardRecord = record(FIRST, "one-card");
+const noLinkYet = () => api({ status: "succeeded", reading_url: null });
+const linked = () => api({ status: "succeeded", reading_url: READING_LINK });
+
+/** What the threshold shows, as a buyer reads it. */
+async function readThreshold(page) {
+  const scope = page.locator("main [data-threshold]");
+
+  return {
+    threshold: (await scope.count()) > 0,
+    heading: (await page.locator(HEADING).first().innerText().catch(() => "")).trim().replace(/\s+/g, " "),
+    text: (await page.locator("main").innerText().catch(() => "")).trim(),
+    button: await scope.locator("button").evaluateAll((buttons) =>
+      buttons.map((button) => ({ text: button.innerText.trim(), disabled: button.disabled })),
+    ),
+    links: await scope.locator("a").evaluateAll((links) =>
+      links.map((link) => ({
+        href: link.href,
+        text: link.innerText.trim(),
+        target: link.getAttribute("target"),
+        gold: link.classList.contains("btn-gold"),
+      })),
+    ),
+    email: (await scope.locator("[data-threshold-email]").count()) > 0,
+    overflow: await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  };
+}
+
+/**
+ * Opens a One Card confirmation with Playwright's clock installed, holds the
+ * first status answer until the screen has been read once, then fast-forwards
+ * until `asks` status requests have been made, and reads it again.
+ *
+ * `answer` is a function of how many times `/orders/status` has been asked,
+ * from 0. `readWhileAsking` is the wallet road's first read, as in `drive`.
+ */
+async function driveThreshold(state, { stored, query, answer, width = 1440, asks = 1, readWhileAsking = false }) {
+  console.log(`\n${state} (${width}px)`);
+
+  const page = await browser.newPage({ viewport: { width, height: width < 640 ? 844 : 900 } });
+  const visited = [];
+  const statusBodies = [];
+  const consoleProblems = [];
+
+  page.on("request", (request) => {
+    visited.push(request.url());
+    if (request.url().includes("/api/v1/orders/status")) statusBodies.push(request.postData());
+  });
+  page.on("framenavigated", (frame) => visited.push(frame.url()));
+  page.on("console", (message) => {
+    if (message.type() !== "error" && message.type() !== "warning") return;
+    /*
+      The two expected lines, both the browser's own report of a status the
+      run chose: it logs every 4xx and 5xx resource, `/me` answers a signed-out
+      buyer 401 by contract, and one run answers `/orders/status` a 503 on
+      purpose. Matched by the resource's own address, so the same status from
+      anywhere else, or anything the page itself logs, still fails.
+    */
+    const from = message.location().url;
+    if (/^Failed to load resource/.test(message.text()) && (from.endsWith("/api/v1/me") || from.endsWith("/api/v1/orders/status"))) return;
+    consoleProblems.push(message.text());
+  });
+  page.on("pageerror", (error) => consoleProblems.push(String(error)));
+
+  await page.addInitScript((value) => {
+    sessionStorage.setItem("checkout", value);
+  }, JSON.stringify(stored));
+
+  await page.clock.install();
+
+  /*
+    The catalogue, which the confirmation asks for a product's live name. Left
+    to the network it would reach whatever the build points at and log that
+    origin's CORS refusal, which is not the threshold's console.
+  */
+  await page.route(/\/api\/v1\/[a-z]{2}\/products(\?|$)/, (route) => route.fulfill(api({ data: [] })));
+  // The masthead's two controls, faked for the same reason, as `check:currency` answers them.
+  await page.route("**/api/v1/currencies", (route) =>
+    route.fulfill(api({ available: [{ code: "EUR", symbol: "€" }], detected: "EUR" })),
+  );
+  await page.route("**/api/v1/languages", (route) =>
+    route.fulfill(api([{ code: "en", label: "English", native_name: "English" }])),
+  );
+  await page.route("**/sanctum/csrf-cookie", (route) => route.fulfill(api({}, 204)));
+  await routeSession(page, { me: null, enter: refused, entered: [] });
+
+  let release = () => {};
+  const held = new Promise((resolve) => (release = resolve));
+  let sawRequest = () => {};
+  const requested = new Promise((resolve) => (sawRequest = resolve));
+  let asked = 0;
+
+  await page.route("**/api/v1/orders/status", async (route) => {
+    sawRequest();
+    const n = asked++;
+    await held;
+    await route.fulfill(answer(n));
+  });
+
+  await page.goto(`${PAGE}?${new URLSearchParams(query)}`, { waitUntil: "domcontentloaded" });
+
+  if (readWhileAsking) {
+    await requested;
+    await page.waitForTimeout(200);
+  } else {
+    await page.waitForFunction(settledHeading, null, { timeout: 20000 }).catch(() => {});
+    // The stage is measured after the first paint, so give the deck a frame.
+    await page.waitForTimeout(200);
+  }
+
+  /** Before the backend has answered anything. */
+  const painted = await readThreshold(page);
+
+  release();
+
+  const deadline = Date.now() + 20000;
+  while (asked < asks && Date.now() < deadline) {
+    await page.clock.fastForward(16000);
+    await page.waitForTimeout(150);
+  }
+  await page.waitForTimeout(400);
+
+  const shown = await readThreshold(page);
+
+  // A minute more on the clock: a screen that kept asking would ask again.
+  await page.clock.fastForward(60000);
+  await page.waitForTimeout(300);
+  const asksAtTheEnd = asked;
+
+  /*
+    The button, pressed: the reading opens in this tab, and nothing else does.
+    The export has no `/your-reading/` on this branch (FE #204 draws it), so
+    what is read is the address the tab went to, not the page.
+  */
+  /*
+    Taken before the press: the export has no `/your-reading/` page on this
+    branch, and the 404 the tab lands on is not the threshold's console.
+  */
+  const consoleBeforeLeaving = [...consoleProblems];
+
+  let opened = null;
+  const link = page.locator("main [data-threshold] a.btn-gold");
+  if ((await link.count()) === 1) {
+    const pagesBefore = browser.contexts().flatMap((context) => context.pages()).length;
+    await Promise.all([page.waitForURL(READING_LINK, { timeout: 10000 }).catch(() => {}), link.click()]);
+    opened = {
+      url: page.url(),
+      newPages: browser.contexts().flatMap((context) => context.pages()).length - pagesBefore,
+    };
+  }
+
+  await page.close();
+
+  return { painted, shown, asks: asksAtTheEnd, statusBodies, visited, consoleProblems: consoleBeforeLeaving, opened };
+}
+
+/** The threshold with its gold button disabled, reading "Preparing your reading…". */
+function expectPreparing(state, read) {
+  expect(state, "draws the threshold", read.threshold, true);
+  expect(state, "with the prototype's display line", /Your reading Is Ready to Begin/i.test(read.heading), true);
+  expect(state, "and its copy, verbatim", /Find a quiet moment\. Your card will be drawn here, and this page will keep your reading\. We have emailed you its link\./.test(read.text), true);
+  expect(state, "under 'Payment received'", /PAYMENT RECEIVED/.test(read.text), true);
+  expect(state, "and the button disabled, preparing", read.button, [{ text: "PREPARING YOUR READING…", disabled: true }]);
+  expect(state, "with nowhere to go yet", read.links, []);
+  expect(state, "and no email line", read.email, false);
+}
+
+/** The threshold's door open: one gold link, to the reading, in this tab. */
+function expectBegin(state, read) {
+  expect(state, "draws the threshold", read.threshold, true);
+  expect(state, "and opens the reading link as the backend wrote it", read.links, [
+    { href: READING_LINK, text: "BEGIN YOUR READING", target: null, gold: true },
+  ]);
+  expect(state, "with no disabled button left", read.button, []);
+  expect(state, "and no email line", read.email, false);
+}
+
+/** Thirty seconds and no link: the email line, and no button at all. */
+function expectOnItsWay(state, read) {
+  expect(state, "draws the threshold", read.threshold, true);
+  expect(state, "says the link is on its way by email", /Your reading link is on its way to your email\./.test(read.text), true);
+  expect(state, "in place of the button", read.button, []);
+  expect(state, "and of any link", read.links, []);
+}
+
+const thresholdQuery = { session_id: FIRST.sessionId };
+
+const thresholdRuns = [
+  {
+    state: "A One Card buyer back from Stripe before the webhook: no link, no link, then the link",
+    input: { stored: oneCardRecord, query: thresholdQuery, answer: (n) => (n < 2 ? noLinkYet() : linked()), asks: 3 },
+    assert: (result) => {
+      expectPreparing("null then a URL, first paint", result.painted);
+      expectBegin("null then a URL", result.shown);
+      expect("null then a URL", "stops asking at the first link", result.asks, 3);
+      expect("null then a URL", "and the button opens it in this tab", result.opened, { url: READING_LINK, newPages: 0 });
+    },
+  },
+  {
+    state: "A One Card buyer whose order is not settled for thirty seconds",
+    input: { stored: oneCardRecord, query: thresholdQuery, answer: noLinkYet, asks: 6 },
+    assert: (result) => {
+      expectPreparing("null for 30 s, first paint", result.painted);
+      expectOnItsWay("null for 30 s", result.shown);
+      // The first ask and one after each of the five delays, and no more.
+      expect("null for 30 s", "asks six times in all and then stops", result.asks, 6);
+      expect("null for 30 s", "and forwards nowhere", result.opened, null);
+    },
+  },
+  {
+    state: "A One Card buyer whose order is settled by the time they land",
+    input: { stored: oneCardRecord, query: thresholdQuery, answer: linked },
+    assert: (result) => {
+      expectPreparing("link at once, first paint", result.painted);
+      expectBegin("link at once", result.shown);
+      expect("link at once", "asks once and never again", result.asks, 1);
+      expect("link at once", "and the button opens it in this tab", result.opened, { url: READING_LINK, newPages: 0 });
+    },
+  },
+  {
+    state: "A One Card buyer whose first status ask is a 503, then the link",
+    input: {
+      stored: oneCardRecord,
+      query: thresholdQuery,
+      answer: (n) => (n === 0 ? api({ message: "Stripe could not be reached." }, 503) : linked()),
+      asks: 2,
+    },
+    assert: (result) => {
+      expectPreparing("503 then a URL, first paint", result.painted);
+      expectBegin("503 then a URL", result.shown);
+      expect("503 then a URL", "asks again on the schedule", result.asks, 2);
+    },
+  },
+  {
+    state: "A One Card buyer paid by wallet, on the road that paints nothing first",
+    input: {
+      stored: { ...walletRecord(WALLET_FIRST), productKey: "one-card" },
+      query: walletQuery(WALLET_FIRST, "succeeded"),
+      answer: (n) => (n === 0 ? noLinkYet() : linked()),
+      asks: 2,
+      readWhileAsking: true,
+    },
+    assert: (result) => {
+      expect("wallet", "draws nothing before the backend answers", result.painted.threshold, false);
+      expect("wallet", "but the checking heading", /^Checking/.test(result.painted.heading), true);
+      expectBegin("wallet", result.shown);
+    },
+  },
+  {
+    state: "A One Card payment the backend says is still processing",
+    input: { stored: oneCardRecord, query: thresholdQuery, answer: () => api({ status: "processing" }) },
+    assert: (result) => {
+      expectPreparing("processing, first paint", result.painted);
+      expect("processing", "corrects to the processing screen, as any reading does", /going through/i.test(result.shown.heading), true);
+      expect("processing", "and draws no threshold", result.shown.threshold, false);
+      expect("processing", "and asks nothing more", result.asks, 1);
+    },
+  },
+  {
+    state: "A One Card bought as a gift",
+    input: { stored: { ...giftRecord(FIRST), productKey: "one-card" }, query: thresholdQuery, answer: linked },
+    assert: (result) => {
+      expect("one-card gift", "is the gift screen", /gift is on its way/i.test(result.shown.heading), true);
+      expect("one-card gift", "and never the threshold", result.painted.threshold || result.shown.threshold, false);
+      expect("one-card gift", "and asks once", result.asks, 1);
+    },
+  },
+];
+
+for (const width of [1440, 390]) {
+  for (const run of thresholdRuns) {
+    const result = await driveThreshold(run.state, { ...run.input, width });
+
+    run.assert(result);
+
+    expect(run.state, "has no horizontal overflow, first paint", result.painted.overflow, 0);
+    expect(run.state, "nor once the backend has answered", result.shown.overflow, 0);
+    expect(run.state, "logs no console error or warning", result.consoleProblems, []);
+    expect(
+      run.state,
+      "puts the pay token in no address the browser visits",
+      result.visited.filter((url) => url.includes(PAY_TOKEN)),
+      [],
+    );
+    expect(
+      run.state,
+      "and sends it to /orders/status in the body, and nothing else",
+      [...new Set(result.statusBodies)],
+      [JSON.stringify({ pay_token: PAY_TOKEN })],
+    );
+  }
 }
 
 /**

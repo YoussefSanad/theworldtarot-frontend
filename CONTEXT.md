@@ -373,6 +373,14 @@ says so at once and verifies behind it. The wallet's `return_url` is reached
 **whatever happened**, so that road asks before it says anything — a green tick
 shown to somebody who was never charged is the one thing this screen may never
 produce.
+
+**A One Card Reading's `received` is the threshold, from 28 December 2026**
+(#205): not a panel but the prototype's "Arrive" scene, whose gold button opens
+the buyer's **reading link**. The link comes back from `POST /orders/status` as
+`reading_url` once the order is settled (backend #146), so this is the one
+screen that asks that endpoint more than once, and what it asks again for is
+the link, never a corrected status. It never forwards by itself. A gift of a
+One Card Reading gets the gift screen, as every gift does.
 _Avoid_: success page, thank you page, receipt
 
 **Receipt**:

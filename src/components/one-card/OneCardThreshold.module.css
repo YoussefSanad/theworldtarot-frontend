@@ -1,0 +1,237 @@
+/*
+  The threshold, #205. Ported from the One Card prototype v9 (stage I,
+  "Arrive"): `.stage`, `.field`, `.halo`, `.tc`, `.scenes`, `.scene`, `.s-arrive`
+  and its 640px block, and the gold button, with the prototype's values as they
+  are. The prototype's own tokens were copied from `globals.css`, so they are
+  read back from there (`--color-*`, `--font-*`, `--ease-veil`).
+
+  A module rather than `globals.css`, because the prototype's class names
+  (`.divider`, `.display`, `.body`) are already the site's for other things.
+
+  **Not ported**, because they are the prototype page's chrome rather than the
+  scene: the stage's border, radius and own sky (the page's `PageAtmosphere`
+  is the sky here), the sound switch, and the stars canvas, which starts with
+  the Stage on `/your-reading/` (#206).
+*/
+
+/* The prototype's column: `.wrap`, 1080px with 16px gutters. */
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.stage {
+  --stage-h: 680px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    --stage-h: 640px;
+  }
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease-veil),
+    filter 0.8s;
+  will-change: transform;
+  z-index: 100;
+}
+
+.halo img {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+.halo.on {
+  opacity: 0.9;
+}
+
+.tc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw, 70px);
+  aspect-ratio: 449 / 743;
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+  border-radius: 5px;
+}
+
+.tc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scenes {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: var(--stage-h);
+  pointer-events: none;
+}
+
+.scene {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 48px 24px 110px;
+  animation: rise 0.7s var(--ease-veil) both;
+}
+
+.scene button,
+.scene a {
+  pointer-events: auto;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+  An `<h1>` here where the prototype has a `<p>`: it is the page's title. The
+  prototype's own headings are `text-wrap: balance` and this paragraph is not,
+  so neither is this: balanced, it breaks "Is Ready / to Begin" rather than
+  the prototype's "Is Ready to / Begin".
+*/
+.display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-cream);
+  line-height: 1.02;
+}
+
+.display small {
+  display: block;
+  font-size: 0.5em;
+  color: var(--color-mist);
+}
+
+.sub {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: clamp(0.86rem, 1.6vw, 1.05rem);
+}
+
+.body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--color-mist);
+  max-width: 40ch;
+}
+
+/* `.divider` then `.scene .divider`, folded together. */
+.divider {
+  display: block;
+  height: auto;
+  opacity: 0.95;
+  margin: 2px auto;
+  width: min(300px, 70%);
+}
+
+/* arrive: the homepage composition, copy left and card right */
+.arrive {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 7%;
+  max-width: 54%;
+}
+
+.arrive .display {
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+}
+
+.arrive .divider {
+  margin-left: 0;
+}
+
+@media (max-width: 640px) {
+  .arrive {
+    max-width: none;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px 0;
+    justify-content: flex-start;
+  }
+
+  .arrive .divider {
+    margin-left: auto;
+  }
+}
+
+/*
+  The prototype's `.btn-gold` metrics, on top of the site's own `.btn` and
+  `.btn-gold`, which carry the gradient, the ink, the radius, the hover glow
+  and the disabled look.
+*/
+.button {
+  gap: 0.7em;
+  border: 0;
+  padding: 0.78em 1.5em;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.button img {
+  width: 30px;
+  height: 30px;
+  margin-left: -0.55em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

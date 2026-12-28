@@ -299,6 +299,38 @@ export const checkoutCompleteCopy = {
   },
 
   /**
+   * **The threshold** (#205): `received` for a One Card Reading that is not a
+   * gift, a fourth variant beside `giftReceived` and `passReceived`.
+   *
+   * The prototype's stage I, "Arrive", word for word, as approved by Youssef;
+   * Jennifer's approval of the screen is still owed, and this is its
+   * placeholder. It promises the reading, which only `received` may: the
+   * buyer's question is asked after payment, on the page the button opens
+   * (ADR 0007, backend #140), so the reading is genuinely ready to begin.
+   *
+   * No amount and no BACK TO READINGS, because the prototype has neither: the
+   * receipt restates the amount, and the only way on from here is in.
+   */
+  oneCardThreshold: {
+    /** In the serif's gold capitals, above the display line. */
+    eyebrow: copy.oneCardThreshold.eyebrow,
+    /** The display line's small first half, "Your reading". */
+    displayLead: copy.oneCardThreshold.displayLead,
+    /** The display line itself, "Is Ready to Begin". */
+    display: copy.oneCardThreshold.display,
+    body: copy.oneCardThreshold.body,
+    /** The gold button, once the reading link has arrived. */
+    beginLabel: copy.oneCardThreshold.beginLabel,
+    /** The same button, disabled, until it has. */
+    preparingLabel: copy.oneCardThreshold.preparingLabel,
+    /**
+     * In place of the button, once thirty seconds have passed with no link: a
+     * slow webhook. The receipt carries the same link.
+     */
+    onItsWay: copy.oneCardThreshold.onItsWay,
+  },
+
+  /**
    * The reading buyer's next steps, under `received` and under nothing else.
    *
    * **Why a reading screen needs them at all.** `received` already makes the

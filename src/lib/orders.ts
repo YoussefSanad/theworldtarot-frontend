@@ -350,15 +350,33 @@ export async function payOrder(
  * The backend keeps `set_password_link` and `set_password_url` on the answer
  * so an older build is not broken, and answers `"none"` and `null` for good
  * once backend #128 retires the hand-over. This build reads neither.
+ *
+ * **And the reading link beside it, from 28 December 2026** (#205, backend
+ * #146): `reading_url`, the whole address of a One Card buyer's reading page,
+ * once the order is settled and its link minted. `null` before that and for
+ * every other order. A missing key, which is what a backend from before #146
+ * sends, reads as `null`, and so does anything that is not a non-empty string:
+ * the threshold then keeps asking and ends on the email line, which is true
+ * whatever went wrong. The address is returned as it is, never parsed: the
+ * backend builds it, so the page can never assemble half a link.
  */
 export async function fetchPaymentStatus(payToken: string): Promise<PaymentConfirmation> {
-  const answer = await apiWrite<{ status: string }>("/api/v1/orders/status", { pay_token: payToken });
+  const answer = await apiWrite<{ status: string; reading_url?: unknown }>("/api/v1/orders/status", {
+    pay_token: payToken,
+  });
+  const link = answer.reading_url;
 
-  return { status: answer.status };
+  return { status: answer.status, readingUrl: typeof link === "string" && link !== "" ? link : null };
 }
 
 /** What `POST /orders/status` says about the payment. */
 export type PaymentConfirmation = {
   /** Stripe's PaymentIntent status, unchanged, including one never heard of. */
   status: string;
+  /**
+   * A One Card buyer's reading link (#205, backend #146), or `null`: not
+   * settled yet, not a One Card order, or a backend that does not send it. A
+   * bearer credential in its fragment: open it, never log or store it.
+   */
+  readingUrl: string | null;
 };

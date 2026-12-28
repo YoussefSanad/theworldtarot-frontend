@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { useSignedIn } from "@/components/account/useSignedIn";
 import { PageAtmosphere } from "@/components/layout/PageAtmosphere";
+import { OneCardThreshold } from "@/components/one-card/OneCardThreshold";
 import { ButtonLink } from "@/components/ui/Button";
 import { Divider } from "@/components/ui/Divider";
 import { checkoutCompleteCopy } from "@/content/checkout";
@@ -23,6 +24,13 @@ import {
   walletCheckoutFor,
 } from "@/lib/checkout-session";
 import { type Entry, enterAfterPayment, passDoorFor } from "@/lib/enter-after-payment";
+import {
+  confirmationScreenFor,
+  followReadingLink,
+  ONE_CARD,
+  type ReadingLink,
+  thresholdDoorFor,
+} from "@/lib/one-card/threshold";
 import { fetchPaymentStatus } from "@/lib/orders";
 import { isRecognisedStatus, outcomeFor, type PaymentOutcome } from "@/lib/payment-outcome";
 import { PASS } from "@/lib/pass-price";
@@ -211,6 +219,14 @@ function enterOnce(payToken: string, signedIn: Customer | null): Promise<Entry |
  *
  * ## It verifies once and does not poll, and this diverges from the contract
  *
+ * **Except on the One Card threshold, from 28 December 2026** (#205): there the
+ * status stays as it is, and what is asked again is the reading link beside it
+ * (`reading_url`, backend #146), which a `succeeded` answer before the webhook
+ * has settled the order does not carry yet. It is asked on the entry's
+ * schedule, thirty seconds in all, and stops at the first link. See
+ * "The One Card threshold" below. Everything in this section still holds for
+ * the status itself and for every other screen.
+ *
  * `API_CONTRACT.md` says of `POST /orders/status`: *"This is a poll, so poll it
  * politely."* **This screen does not poll, and that is a decision rather than an
  * oversight.** The contract's advice is written for a screen that starts at "we
@@ -276,6 +292,22 @@ function enterOnce(payToken: string, signedIn: Customer | null): Promise<Entry |
  * `aria-live` announces the button when it comes. The status on screen is
  * never corrected by any of this, so the argument above about not polling
  * stands. Reading and gift confirmations never ask.
+ *
+ * ## The One Card threshold, a fourth `received`
+ *
+ * **From 28 December 2026** (#205, epic YoussefSanad/TheWorldTarot#139): a One
+ * Card buyer asks their question after paying, on their own reading page (ADR
+ * 0007, backend #140), so their `received` is not a confirmation that a reading
+ * is coming but a door into it: the prototype's stage I, "Arrive",
+ * `components/one-card/OneCardThreshold.tsx`. Not for a gift (the gift screen
+ * wins, as it does over the pass), and not for any other outcome.
+ *
+ * Its gold button opens the reading link, which `POST /orders/status` hands
+ * back once the order is settled. Until then the button is disabled and says
+ * so; after thirty seconds with no link it gives way to a line pointing at the
+ * email, which carries the same link. **It never forwards by itself**: the
+ * buyer steps in when they are ready. `lib/one-card/threshold.ts` holds the
+ * choice of screen, the asking, and the button's three states.
  *
  * ## The stale-result guard
  *
@@ -401,6 +433,15 @@ export function CheckoutComplete() {
   */
   const [entryToken, setEntryToken] = useState<string | null>(null);
   const [entry, setEntry] = useState<Entry | "waiting">("waiting");
+  /*
+    **The One Card threshold's link** (#205). `linkToken` is the pay token, set
+    once the threshold is what stays up and its first answer carried no link,
+    and it is the signal to ask again. `readingLink` is what the threshold
+    knows: `waiting` (the button disabled), the link, or `gave-up` (the email
+    line). Read only by the threshold.
+  */
+  const [linkToken, setLinkToken] = useState<string | null>(null);
+  const [readingLink, setReadingLink] = useState<ReadingLink>("waiting");
   const router = useRouter();
   const { customer, setCustomer } = useSignedIn();
 
@@ -464,6 +505,11 @@ export function CheckoutComplete() {
         the question), and it leaves this tab only in a request body.
       */
       const forThePass = record.productKey === PASS && !(record.gift ?? false);
+      /*
+        **And whether it is the One Card threshold** (#205), read the same way
+        and for the same reason: off the record, never for a gift.
+      */
+      const forTheThreshold = record.productKey === ONE_CARD && !(record.gift ?? false);
       const { payToken } = record;
 
       /*
@@ -483,7 +529,7 @@ export function CheckoutComplete() {
       }
 
       try {
-        const { status } = await fetchPaymentStatus(payToken);
+        const { status, readingUrl } = await fetchPaymentStatus(payToken);
 
         if (!live) return;
 
@@ -500,6 +546,16 @@ export function CheckoutComplete() {
           : outcomeFor(status) === "received";
 
         if (forThePass && staysReceived) setEntryToken(payToken);
+
+        /*
+          **The threshold's link** (#205), on the same condition: the first
+          answer's link if it has one, and otherwise the asking below, which
+          waits for the webhook to settle the order.
+        */
+        if (forTheThreshold && staysReceived) {
+          if (readingUrl !== null) setReadingLink({ url: readingUrl });
+          else setLinkToken(payToken);
+        }
 
         /*
           Two answers that are not corrections. A status this build has never
@@ -563,6 +619,10 @@ export function CheckoutComplete() {
           // nothing about entering: `/orders/enter` answers 409 until the
           // order is settled, so the entry is asked for all the same.
           setEntryToken(payToken);
+        } else if (forTheThreshold) {
+          // The card road's threshold stands too, and the link is asked for
+          // again on the same schedule as a `null` one would be (#205).
+          setLinkToken(payToken);
         }
       }
     })();
@@ -607,6 +667,27 @@ export function CheckoutComplete() {
       watching.set(entryToken, (watching.get(entryToken) ?? 1) - 1);
     };
   }, [entryToken, customer, entry, router, setCustomer]);
+
+  /*
+    **The threshold's link** (#205), once the first answer has come back
+    without one. `followReadingLink` asks `/orders/status` again on its
+    schedule and answers the link, or `gave-up` after thirty seconds; a screen
+    that has gone stops it at its next turn. Nothing navigates: the link only
+    becomes the button's address.
+  */
+  useEffect(() => {
+    if (linkToken === null) return;
+
+    let live = true;
+
+    void followReadingLink(linkToken, { stillWanted: () => live }).then((link) => {
+      if (live && link !== null) setReadingLink(link);
+    });
+
+    return () => {
+      live = false;
+    };
+  }, [linkToken]);
 
   if (result.state === "checking") {
     return (
@@ -694,7 +775,8 @@ export function CheckoutComplete() {
   }
 
   /*
-    **Three variants of `received`, and the other six outcomes have none.**
+    **~~Three~~ Four variants of `received`, and the other six outcomes have
+    none.** The fourth, the One Card threshold, from 28 December 2026 (#205).
 
     A gift buyer bought a present, a pass buyer bought access, and everybody
     else bought a reading — three different things, three different next
@@ -716,8 +798,29 @@ export function CheckoutComplete() {
     draws no gift control. If it ever did, a present is the thing the buyer
     needs the address of, and that screen is the one to show.
   */
-  const isPass = result.outcome === "received" && result.subject.productKey === PASS;
-  const isGift = result.gift && result.outcome === "received";
+  /*
+    **And a fourth, from 28 December 2026: the One Card threshold** (#205),
+    which is not a panel at all but the prototype's "Arrive" scene, so it
+    returns here rather than filling the panel below. The choice of screen is
+    `confirmationScreenFor`, which keeps the order argued above: gift, then
+    pass, then the threshold.
+  */
+  const screen = confirmationScreenFor({
+    outcome: result.outcome,
+    productKey: result.subject.productKey,
+    gift: result.gift,
+  });
+
+  if (screen === "threshold") {
+    return (
+      <Sky>
+        <OneCardThreshold door={thresholdDoorFor(readingLink)} />
+      </Sky>
+    );
+  }
+
+  const isPass = screen === "pass";
+  const isGift = screen === "gift";
   const door = passDoorFor(entry);
 
   const copy = isGift
@@ -784,6 +887,9 @@ export function CheckoutComplete() {
         here. A pass can — the room is a page on this site and the buyer has
         just paid to enter it — so the primary action is the room and BACK TO
         READINGS drops to the quiet second place it already occupies.
+
+        (A One Card Reading can too, from 28 December 2026: its threshold has
+        its own gold button, and it returned above, #205.)
       */}
       {/*
         ~~**Still one gold button**, from 11 November 2026 (#170): SET YOUR
@@ -927,8 +1033,7 @@ function Back() {
  */
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative isolate">
-      <PageAtmosphere variant="library" className="max-lg:-top-20" />
+    <Sky>
 
       {/*
         **A made panel, not a column of text on the sky.**
@@ -969,6 +1074,19 @@ function Panel({ children }: { children: React.ReactNode }) {
           {children}
         </div>
       </section>
+    </Sky>
+  );
+}
+
+/**
+ * The rotunda behind every state of this screen, the panel's and the One Card
+ * threshold's alike (#205). `Panel` above argues the choice.
+ */
+function Sky({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative isolate">
+      <PageAtmosphere variant="library" className="max-lg:-top-20" />
+      {children}
     </div>
   );
 }

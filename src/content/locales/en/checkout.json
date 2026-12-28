@@ -40,6 +40,15 @@
     "signInLabel": "SIGN IN TO ENTER",
     "enterLabel": "ENTER THE VIEWING ROOM"
   },
+  "oneCardThreshold": {
+    "eyebrow": "Payment received",
+    "displayLead": "Your reading",
+    "display": "Is Ready to Begin",
+    "body": "Find a quiet moment. Your card will be drawn here, and this page will keep your reading. We have emailed you its link.",
+    "beginLabel": "Begin your reading",
+    "preparingLabel": "Preparing your reading…",
+    "onItsWay": "Your reading link is on its way to your email."
+  },
   "receivedSteps": {
     "lead": "What happens next",
     "steps": [

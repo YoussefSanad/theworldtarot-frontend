@@ -268,7 +268,7 @@ test("a status this build has never heard of comes back as it was sent", async (
   assert.equal((await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy")).status, "requires_hovercraft");
 });
 
-test("the claim link keys on the answer are not read: the status is the whole answer", async () => {
+test("the claim link keys on the answer are not read: the status and the reading link are the whole answer", async () => {
   // ~~The claim link came back beside the status~~ from 11 November 2026 (#170,
   // backend #122) until 14 November 2026: #185 replaced SET YOUR PASSWORD with
   // entering after payment (`lib/enter-after-payment.ts`). The backend keeps
@@ -283,7 +283,44 @@ test("the claim link keys on the answer are not read: the status is the whole an
     }),
   );
 
-  assert.deepEqual(await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy"), { status: "succeeded" });
+  assert.deepEqual(await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy"), { status: "succeeded", readingUrl: null });
+});
+
+/*
+  `reading_url`, backend #146 (#205). A string once the order is settled and
+  holds a One Card line with a minted reading link, `null` otherwise, and a
+  build of the backend from before #146 sends no key at all, which reads as
+  `null` too: the threshold then waits, and gives up into the email line.
+*/
+test("a settled One Card order's reading link comes back whole, as readingUrl", async () => {
+  const link = "https://theworldtarot.com/your-reading/#rT9vX2kQ8mLp4ZsN";
+  stubFetch(new Response(null, { status: 204 }), json({ status: "succeeded", reading_url: link }));
+
+  assert.deepEqual(await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy"), { status: "succeeded", readingUrl: link });
+});
+
+test("a null reading link is null: not minted yet, or not a One Card order", async () => {
+  stubFetch(new Response(null, { status: 204 }), json({ status: "succeeded", reading_url: null }));
+
+  assert.equal((await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy")).readingUrl, null);
+});
+
+test("an answer with no reading_url key at all reads as null, as an older backend sends it", async () => {
+  stubFetch(new Response(null, { status: 204 }), json({ status: "succeeded" }));
+
+  assert.equal((await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy")).readingUrl, null);
+});
+
+test("a reading link that is not a whole string is no link: an empty string or another type reads as null", async () => {
+  stubFetch(
+    new Response(null, { status: 204 }),
+    json({ status: "succeeded", reading_url: "" }),
+    new Response(null, { status: 204 }),
+    json({ status: "succeeded", reading_url: { href: "https://theworldtarot.com/your-reading/#x" } }),
+  );
+
+  assert.equal((await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy")).readingUrl, null);
+  assert.equal((await fetchPaymentStatus("kQ3rN8xvT1sLb0Zy")).readingUrl, null);
 });
 
 test("a 503 from the status endpoint throws, and says nothing about the payment", async () => {

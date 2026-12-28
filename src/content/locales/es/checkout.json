@@ -40,6 +40,15 @@
     "signInLabel": "INICIA SESIÓN PARA ENTRAR",
     "enterLabel": "ENTRAR EN LA SALA DE PROYECCIÓN"
   },
+  "oneCardThreshold": {
+    "eyebrow": "Pago recibido",
+    "displayLead": "Tu lectura",
+    "display": "Está lista para comenzar",
+    "body": "Busca un momento de calma. Tu carta se sacará aquí, y esta página guardará tu lectura. Te hemos enviado su enlace por correo.",
+    "beginLabel": "Comenzar tu lectura",
+    "preparingLabel": "Preparando tu lectura…",
+    "onItsWay": "El enlace a tu lectura está en camino a tu correo."
+  },
   "receivedSteps": {
     "lead": "Qué pasa ahora",
     "steps": [

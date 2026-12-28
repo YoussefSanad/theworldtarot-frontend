@@ -223,6 +223,15 @@ return, which is what an order answers before its payment exists. It cannot
 normally be seen here. **If staging shows it, a single retry a second later is
 the fix, not a poll loop** — and it goes in this plan before it goes in the code.
 
+**Amended 28 December 2026** (frontend #205, backend #146): on the One Card
+threshold, and only there, the screen asks `/orders/status` again, on the
+confirmation's existing schedule (1, 2, 4, 8 and 15 seconds, thirty in all),
+until the answer carries `reading_url`. It is not a status poll: the status is
+read once and corrected at most once, as above, and what is waited for is the
+reading link a `succeeded` answer does not carry until the webhook has settled
+the order. The button is disabled until it arrives and gives way to an email
+line after thirty seconds. `lib/one-card/threshold.ts` holds it.
+
 ### `lib/checkout-session.ts` changes shape
 
 `clientSecret` goes; there is no longer one on the client **for this road**.
