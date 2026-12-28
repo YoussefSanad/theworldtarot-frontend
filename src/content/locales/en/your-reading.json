@@ -1,0 +1,31 @@
+{
+  "pageTitle": "Your Reading",
+  "loading": "Opening your reading",
+  "unknown": {
+    "heading": "We can't find this reading.",
+    "contact": "Contact us"
+  },
+  "byHand": "Jennifer is finishing your reading personally. It will reach you by email.",
+  "offline": {
+    "heading": "We couldn't reach your reading. Try again.",
+    "retry": "Try again"
+  },
+  "question": {
+    "heading": "Ask Your Question",
+    "label": "Your question",
+    "placeholder": "What would you like the cards to speak to?",
+    "optional": "Or draw without one, for this moment.",
+    "draw": "Draw your card",
+    "drawing": "Drawing…",
+    "refused": "That question could not be sent. Check it and try again."
+  },
+  "card": {
+    "reversed": "Reversed",
+    "drawn": "Drawn {date}"
+  },
+  "reading": {
+    "forThisMoment": "For this moment",
+    "writing": "Your reading is being written…",
+    "carry": "Carry this with you"
+  }
+}

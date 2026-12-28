@@ -44,3 +44,14 @@ test("the sitemap holds one absolute entry per public route", () => {
 test("one built locale declares no alternates, so no hreflang goes out unreciprocated", () => {
   for (const entry of sitemapEntries()) assert.equal(entry.alternates, undefined);
 });
+
+test("the reading page is private: out of the sitemap and disallowed in robots.txt", () => {
+  /*
+    Every real address of `/your-reading/` is somebody's private reading, with
+    its token in the fragment (FE #204). The page carries `index: false` of its
+    own as well, for a crawler that fetched it anyway.
+  */
+  assert.ok(!PUBLIC_ROUTES.includes("/your-reading/"));
+  assert.ok(PRIVATE_ROUTES.includes("/your-reading/"));
+  assert.ok(!sitemapEntries().some((entry) => entry.url.includes("/your-reading/")));
+});

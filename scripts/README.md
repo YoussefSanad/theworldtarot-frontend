@@ -41,7 +41,7 @@ numerically, not by eye (see
   won't play without one — if this script errors on video playback, check
   which browser it actually launched in its first log line.
 
-Four more are Playwright too, but drive the **built export** rather than
+~~Four~~ Six more (28 December 2026, FE #204: the list below already held five) are Playwright too, but drive the **built export** rather than
 `next dev`, because what they exercise only exists after `npm run build`:
 
 - `check:panel` — the payment panel's four states and the wallet row. Silent
@@ -51,6 +51,11 @@ Four more are Playwright too, but drive the **built export** rather than
 - `check:redeem` — `/redeem/` through every state a gift code can be in.
 - `check:login` — the sign-in road.
 - `check:currency` — the currency control, against stubbed endpoints.
+- `check:one-card` — `/your-reading/`, the One Card reading page, through its
+  states (FE #204), at 1440 and 390 px. Its exported helpers are the
+  prototype's three motion checks (console, 390 px overflow, `watchMotion`
+  speed jumps) and the token-in-no-URL assertion; each motion ticket adds its
+  steps to `STEPS`. The helpers are documented at the top of the script.
 
 Run the relevant one after any change to hero layout, image assets, or the
 reveal state machine.

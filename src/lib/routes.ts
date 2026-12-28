@@ -45,6 +45,9 @@ export const PUBLIC_ROUTES: readonly string[] = [
  *
  * `/checkout/` covers `/checkout/complete/` and anything later under it. It is a
  * prefix here rather than an exact route for that reason.
+ *
+ * `/your-reading/` is the One Card reading page (FE #204). Every real address
+ * of it is somebody's private reading, its token in the fragment.
  */
 export const PRIVATE_ROUTES: readonly string[] = [
   "/login/",
@@ -52,6 +55,7 @@ export const PRIVATE_ROUTES: readonly string[] = [
   "/reset-password/",
   "/set-password/",
   "/checkout-probe/",
+  "/your-reading/",
 ];
 
 export type SitemapEntry = {

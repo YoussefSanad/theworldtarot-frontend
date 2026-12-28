@@ -30,7 +30,8 @@
     "check:redeem": "node scripts/check-redeem.mjs",
     "check:login": "node scripts/check-login.mjs",
     "check:set-password": "node scripts/check-set-password.mjs",
-    "check:viewing-room": "node scripts/check-viewing-room.mjs"
+    "check:viewing-room": "node scripts/check-viewing-room.mjs",
+    "check:one-card": "node scripts/check-one-card.mjs"
   },
   "volta": {
     "node": "22.23.2"

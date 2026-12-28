@@ -1,0 +1,11 @@
+# Response headers Cloudflare's static assets attach (wrangler.toml [assets]).
+# This file is copied into out/ by the build and is never itself served.
+#
+# The reading page, /your-reading/#<token> (FE #204). The browser default,
+# pinned here so a stricter site-wide policy can never strip the Referer from
+# this page: the video CDN refuses a film request with no Referer, so
+# no-referrer would break every film on it. The token sits in the fragment,
+# which no referrer policy ever sends. See API_CONTRACT.md "Readings" in the
+# backend and src/components/reveal/README.md.
+/your-reading/
+  Referrer-Policy: strict-origin-when-cross-origin

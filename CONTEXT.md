@@ -231,6 +231,54 @@ That is the first and only moment the person who will actually be read for says
 who they are.
 _Avoid_: recipient, reader, customer, end user
 
+**Reading link**:
+The private address a One Card buyer reaches their reading through,
+`{website}/your-reading/#<token>`, one per paid One Card line. Added 27
+December 2026 by backend `YoussefSanad/TheWorldTarot#140`, decided on epic
+#139 and recorded in the backend's
+`docs/adr/0007-the-pick-is-the-one-card-ask.md`; the page is #204 here. The
+token is a **bearer credential**, like a **gift code**: minted by the
+backend's `MarkOrderPaid` and nowhere else, so it exists only after payment;
+48 random characters; it works forever and for whoever holds it. **In the page
+address it sits only in the fragment**, which no server receives, and **it
+reaches the API only in a JSON request body**, never in a path or a query
+string. Held on the backend's `reading_links.token`. Here the page reads it
+from `location.hash` in the browser, and `lib/one-card/reading-link.ts` is the
+one place it becomes a request; `check:one-card` asserts it is in no URL and
+no header the page sends.
+
+_Avoid_: reading URL as the name of the thing (that is `reading_url`, the key
+that carries it), order token, **pay token** (that is the order's, and is a
+different credential), share link
+
+**Deck**:
+The cards a One Card buyer picks from, **fixed per purchase at settlement**:
+shuffled once, each card dealt upright or reversed with equal odds, and stored
+in order on the backend's `reading_links.deck`. The pick returns the card at
+that position, so the same position always gives the same card the same way
+up, whatever happens to the tab. Drawn from the cards on the website in `en`
+that have a film, so it may hold fewer than 22. **Its order never leaves the
+backend**; the API answers only `deck_size`, which is how many cards the wheel
+draws.
+
+_Avoid_: draw (that is the homepage's stateless `cards/draw`), pool (the cards a
+deck is shuffled from), spread (the wheel the page lays the deck out on)
+
+**By hand**:
+A reading Jennifer writes herself, the backend's `ReadingStatus::ByHand`.
+Every Three Card, Month Ahead and In Depth reading is one, and so is a One Card
+reading the writer could not finish or whose deck was empty. **Her working list
+is readings that are undelivered and by hand**, so an AI reading still being
+written is never on it. The buyer of a One Card reading that goes by hand is
+told by email (`ReadingOnItsWay`), and the page says "Jennifer is finishing
+your reading personally". It is never shown as an error. Defined in the
+backend's ADR 0007. The API's state is `by_hand`; the page's screen is
+`by-hand` (`lib/one-card/screen.ts`).
+
+_Avoid_: failed (the buyer is never told anything failed), manual, fallback as
+the name of the state (it is the fallback's destination, and also simply how
+three of the four readings are written)
+
 ### Gifting
 
 ~~Nothing in this section is built yet.~~ **Built on 3 September 2026**, across

@@ -1,0 +1,31 @@
+{
+  "pageTitle": "Tu Lectura",
+  "loading": "Abriendo tu lectura",
+  "unknown": {
+    "heading": "No encontramos esta lectura.",
+    "contact": "Contáctanos"
+  },
+  "byHand": "Jennifer está terminando tu lectura personalmente. Te llegará por correo electrónico.",
+  "offline": {
+    "heading": "No hemos podido abrir tu lectura. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
+  },
+  "question": {
+    "heading": "Haz Tu Pregunta",
+    "label": "Tu pregunta",
+    "placeholder": "¿Sobre qué quieres que te hablen las cartas?",
+    "optional": "O saca una carta sin pregunta, para este momento.",
+    "draw": "Saca tu carta",
+    "drawing": "Sacando…",
+    "refused": "No hemos podido enviar esa pregunta. Revísala e inténtalo de nuevo."
+  },
+  "card": {
+    "reversed": "Invertida",
+    "drawn": "Sacada el {date}"
+  },
+  "reading": {
+    "forThisMoment": "Para este momento",
+    "writing": "Tu lectura se está escribiendo…",
+    "carry": "Llévate esto contigo"
+  }
+}

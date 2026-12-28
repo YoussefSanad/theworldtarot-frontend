@@ -117,13 +117,14 @@ npm run check:reveal    # walks the whole reveal interaction
 npm run check:images    # flags images that failed or rendered at zero size
 ```
 
-Three need a build first, because they drive the real export rather than `next dev`:
+~~Three~~ Four need a build first (FE #204 added `check:one-card`), because they drive the real export rather than `next dev`:
 
 ```bash
 npm run build
 npm run check:panel         # the payment panel's four states, and the wallet row
 npm run check:confirmation  # /checkout/complete/ through every payment outcome
 npm run check:redeem        # /redeem/ through every state a gift code can be in
+npm run check:one-card      # /your-reading/ through its states, with the motion checks
 ```
 
 At 1920px the hero grid, card, buttons and product row land on the Figma
