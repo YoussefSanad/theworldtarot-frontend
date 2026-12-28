@@ -165,6 +165,31 @@ paragraph breaks, and U+00B7, a second bullet glyph mixed with U+2022.
 `card-content.test.ts` pins that neither survives, along with the shape every
 record must have.
 
+### Reversed keywords
+
+Added 27 December 2026, frontend #202, for the One Card Reading (epic
+YoussefSanad/TheWorldTarot#139). A card can be dealt reversed, and the reading
+panel then reads "XVII · Reversed" followed by that card's reversed keywords.
+
+- **They live beside the upright ones**, as `reversedKeywords` on each card in
+  `locales/en/card-content.json` and `locales/es/card-content.json`, in the same
+  `"A • B • C"` form as `keywords`. Not in the backend, which holds no keywords
+  at all.
+- **Jennifer supplies them**, three per card for all twenty-two, through
+  Youssef. Until then every one ships as `""`. When her list arrives, filling
+  them in is a change to those two JSON files and nothing else; Spanish follows
+  the folder's usual rule (the key is present, and an untranslated value is
+  reported by `npm run check:translations`, not refused).
+- **Read them only through `keywordsFor(slug, reversed)`**, which answers
+  `null` for a reversed card whose list is still empty. **It never falls back to
+  the upright keywords**, because those mean something different and would tell
+  a buyer the opposite of their card. `null` means the panel draws no keyword
+  line.
+- `cardSlugForNumber()` in `library.ts` turns the API's `card.number` into the
+  slug these are keyed by.
+- `npm test` prints `reversed keywords: N of 22 missing`. It is a progress count,
+  not a gate.
+
 ## Products (`home.ts`)
 
 The four `products` (One Card, Three Card, Month Ahead, Viewing Room) look

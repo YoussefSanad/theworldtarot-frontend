@@ -130,6 +130,18 @@ export type MajorArcanaContent = {
   readonly closing: readonly string[];
   /** This page's own meta description; see `cardMeta()` in `library.ts`. */
   readonly metaDescription: string;
+  /**
+   * The keywords for this card dealt reversed, in the same `"A • B • C"` form
+   * as `keywords`. Frontend #202, for the One Card Reading's panel, which reads
+   * "XVII · Reversed" and then these.
+   *
+   * **Jennifer owes these for all twenty-two, and they ship empty.** Read them
+   * only through `keywordsFor()`, which answers `null` while one is empty and
+   * never falls back to the upright `keywords`: those mean something different,
+   * and under "Reversed" they would tell a buyer the opposite of their card.
+   * Filling one in is a change to the two JSON files and nothing else.
+   */
+  readonly reversedKeywords?: string;
 };
 
 /**
@@ -230,6 +242,7 @@ function card(slug: string): MajorArcanaContent {
     },
     closing: words.closing,
     metaDescription: words.metaDescription,
+    reversedKeywords: words.reversedKeywords,
   };
 }
 
@@ -307,3 +320,30 @@ export const majorArcanaContent: Record<string, MajorArcanaContent> = {
   judgement: judgement,
   "the-world": theWorld,
 };
+
+/**
+ * A card's keywords the way it was dealt, or `null` when there are none to show.
+ *
+ * - **Upright**: the card's `keywords`, which every card has.
+ * - **Reversed**: its `reversedKeywords`, and **`null` while those are empty,
+ *   never the upright keywords.** The panel then draws "XVII · Reversed" with no
+ *   keyword line, which is the placeholder until Jennifer's list arrives.
+ * - **A slug this site has no card for**: `null` either way.
+ *
+ * `content` is there so a test can show that filling one card in is a content
+ * change with no code change. Everything else passes nothing.
+ */
+export function keywordsFor(
+  slug: string,
+  reversed: boolean,
+  content: Record<string, MajorArcanaContent> = majorArcanaContent,
+): string | null {
+  const card = Object.hasOwn(content, slug) ? content[slug] : undefined;
+
+  if (!card) return null;
+  if (!reversed) return card.keywords;
+
+  const words = card.reversedKeywords?.trim();
+
+  return words ? words : null;
+}

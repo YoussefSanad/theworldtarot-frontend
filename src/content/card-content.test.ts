@@ -5,7 +5,8 @@ import { readFile } from "node:fs/promises";
 
 import { cardPaper, cardShadows, cardSymbols } from "../lib/assets.ts";
 import { majorArcana } from "./library.ts";
-import { majorArcanaContent } from "./card-content.ts";
+import { keywordsFor, majorArcanaContent } from "./card-content.ts";
+import type { MajorArcanaContent } from "./card-content.ts";
 
 test("every card has a shadow panel asset", () => {
   for (const card of majorArcana) {
@@ -258,4 +259,76 @@ test("the sphere copy reserves the watercolour band below it", async () => {
     /className="aspect-369\/420/,
     "the sphere artwork is back on a fixed aspect and cannot grow for long copy",
   );
+});
+
+/*
+  **Reversed keywords, frontend #202, epic YoussefSanad/TheWorldTarot#139.**
+
+  A One Card Reading can deal a card reversed, and the reading panel then reads
+  "XVII · Reversed" followed by the reversed keywords. Jennifer owes those for
+  all twenty-two; until she sends them the field ships empty.
+
+  The rule these pin is the one that matters to a buyer: **a reversed card never
+  shows the upright keywords.** Upright and reversed meanings differ, and
+  showing the upright words under "Reversed" would tell somebody the opposite of
+  their card. Missing means `null`, and the panel draws no keyword line.
+*/
+test("keywordsFor answers the upright keywords for an upright card", () => {
+  assert.equal(keywordsFor("the-star", false), majorArcanaContent["the-star"].keywords);
+  assert.equal(keywordsFor("the-star", false), "Hope \u2022 Renewal \u2022 Openness");
+});
+
+test("keywordsFor answers null for a reversed card whose reversed keywords are missing, never the upright ones", () => {
+  assert.equal(majorArcanaContent["the-star"].reversedKeywords ?? "", "");
+  assert.equal(keywordsFor("the-star", true), null);
+});
+
+test("keywordsFor answers a card's reversed keywords once the content holds them, with no code change", () => {
+  // The same function over content where one card has been filled in, which is
+  // what her list arriving does to the two JSON files.
+  const filled: Record<string, MajorArcanaContent> = {
+    ...majorArcanaContent,
+    "the-star": { ...majorArcanaContent["the-star"], reversedKeywords: "Doubt \u2022 Discouragement \u2022 Disconnection" },
+  };
+
+  assert.equal(keywordsFor("the-star", true, filled), "Doubt \u2022 Discouragement \u2022 Disconnection");
+  assert.equal(keywordsFor("the-star", false, filled), "Hope \u2022 Renewal \u2022 Openness");
+  assert.equal(keywordsFor("the-moon", true, filled), null);
+});
+
+test("keywordsFor treats reversed keywords of only spaces as missing", () => {
+  const blank: Record<string, MajorArcanaContent> = {
+    ...majorArcanaContent,
+    "the-star": { ...majorArcanaContent["the-star"], reversedKeywords: "   " },
+  };
+
+  assert.equal(keywordsFor("the-star", true, blank), null);
+});
+
+test("keywordsFor answers null for a slug that is not a card, upright or reversed", () => {
+  assert.equal(keywordsFor("the-nonexistent", false), null);
+  assert.equal(keywordsFor("the-nonexistent", true), null);
+});
+
+test("every card carries a reversedKeywords field in both languages, so filling one is a content change", async () => {
+  for (const locale of ["en", "es"]) {
+    const words = JSON.parse(await readFile(`src/content/locales/${locale}/card-content.json`, "utf8")) as Record<
+      string,
+      { reversedKeywords?: unknown }
+    >;
+
+    for (const [slug, card] of Object.entries(words)) {
+      assert.equal(typeof card.reversedKeywords, "string", `${locale} ${slug} has no reversedKeywords string`);
+    }
+  }
+});
+
+test("reversed keywords: how many of the twenty-two are still missing (a progress count, not a gate)", () => {
+  const missing = Object.entries(majorArcanaContent)
+    .filter(([slug]) => keywordsFor(slug, true) === null)
+    .map(([slug]) => slug);
+
+  console.log(`reversed keywords: ${missing.length} of 22 missing`);
+
+  assert.equal(Object.keys(majorArcanaContent).length, 22);
 });

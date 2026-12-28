@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   cardAlt,
+  cardSlugForNumber,
   comingSoon,
   findMajorArcana,
   library,
@@ -86,4 +87,35 @@ test("the masthead, the closing line and the holding pages keep their words", ()
     suit: "This suit's reference is being written.",
     back: "Return to the Library",
   });
+});
+
+/*
+  **From the API's card number to this site's slug**, frontend #202. The
+  reading panel gets `card.number` from `POST /readings/lookup` and needs the
+  slug to find the card's keywords and its Library page.
+*/
+test("cardSlugForNumber maps the number on the card to its slug", () => {
+  assert.equal(cardSlugForNumber(0), "the-fool");
+  assert.equal(cardSlugForNumber(17), "the-star");
+  assert.equal(cardSlugForNumber(21), "the-world");
+});
+
+test("cardSlugForNumber agrees with every card's own numeral", () => {
+  const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+    "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
+
+  // The numeral is drawn on the card, so it is the authority on its number. A
+  // reordered list would map the API's 17 to somebody else's keywords.
+  for (let number = 0; number < ROMAN.length; number += 1) {
+    const card = majorArcana.find((each) => each.slug === cardSlugForNumber(number));
+    assert.equal(card?.numeral, ROMAN[number], `number ${number} maps to ${cardSlugForNumber(number)}`);
+  }
+});
+
+test("cardSlugForNumber answers null for a number this site has no card for", () => {
+  // A card added in the panel beyond the Major Arcana has no content here. The
+  // panel then shows the API's name and no keyword line, rather than crashing.
+  assert.equal(cardSlugForNumber(22), null);
+  assert.equal(cardSlugForNumber(-1), null);
+  assert.equal(cardSlugForNumber(1.5), null);
 });
